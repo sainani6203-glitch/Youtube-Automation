@@ -20,7 +20,13 @@ async def generate_voiceover_edge(text: str, output_audio_path: str, language: s
     Generates speech audio using edge-tts neural voices in one continuous stream.
     """
     voice = VOICE_MAP.get(language.lower(), "en-US-ChristopherNeural")
-    rate_str = "+6%" if language.lower() in ["hi", "hindi"] else "+3%"
+    lang_lower = language.lower()
+    if lang_lower in ["hi", "hindi"]:
+        rate_str = "+6%"
+    elif lang_lower in ["te", "telugu"]:
+        rate_str = "+5%"
+    else:
+        rate_str = "+3%"
     
     max_retries = 5
     for attempt in range(1, max_retries + 1):
@@ -146,7 +152,13 @@ def create_voiceover_sync(text: str, output_audio_path: str, language: str = "en
 
 async def generate_voiceover_scenes_edge(scenes: list, output_audio_path: str, language: str = "en"):
     voice = VOICE_MAP.get(language.lower(), "en-US-ChristopherNeural")
-    rate_str = "+6%" if language.lower() in ["hi", "hindi"] else "+3%"
+    lang_lower = language.lower()
+    if lang_lower in ["hi", "hindi"]:
+        rate_str = "+6%"
+    elif lang_lower in ["te", "telugu"]:
+        rate_str = "+5%"
+    else:
+        rate_str = "+3%"
     
     full_text = " ".join([scene.get("text", "").strip() for scene in scenes if scene.get("text", "").strip()])
     if not full_text:

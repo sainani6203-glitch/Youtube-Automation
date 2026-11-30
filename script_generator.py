@@ -77,8 +77,8 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         language_instruction = f"The script narration text MUST be written entirely in pure {script_lang_name} using authentic {script_script_name}. ABSOLUTELY NO mixed English words or romanized English words in the narration text or subtitles." if script_lang_name.lower() in ["telugu", "hindi"] else f"The script narration text MUST be written entirely in {language}."
 
         prompt = f"""
-        STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions (e.g. "Asalu idhi nijamena?", "Meru epudaina alochinchaara?"), and intense narrative tension.
-        PUNCTUATION & VOICE PACE MANDATE: Use short, punchy sentences. Use ellipses (...) and exclamation marks (!) strategically to create natural dramatic pauses for the neural voiceover to sound extremely suspenseful, expressive, and alive.
+        STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
+        PUNCTUATION & VOICE PACE MANDATE: Use short, punchy sentences with natural commas and periods (.) for a smooth, fluent, and continuous speech flow. Avoid excessive ellipses (...) or awkward word spacing that causes robotic AI pauses.
         
         Create a viral, high-retention YouTube Short script as a teaser for the main topic: "{topic}".
         ZERO TEXTBOOK FACTS MANDATE: Do NOT include generic educational info. Only include bizarre anomalies, dark historical secrets, or science-defying mysteries that sound unbelievable.
@@ -125,8 +125,8 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         json_scenes_example = ",\n".join([f'                {{"text": "Paragraph {i} with 25-30 words...", "visual_keyword": "keyword{i}"}}' for i in range(1, 15)])
 
         prompt = f"""
-        STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions (e.g. "Asalu idhi nijamena?", "Meru epudaina alochinchaara?"), and intense narrative tension.
-        PUNCTUATION & VOICE PACE MANDATE: Use short, punchy sentences. Use ellipses (...) and exclamation marks (!) strategically to create natural dramatic pauses for the neural voiceover to sound extremely suspenseful, expressive, and alive.
+        STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
+        PUNCTUATION & VOICE PACE MANDATE: Use short, punchy sentences with natural commas and periods (.) for a smooth, fluent, and continuous speech flow. Avoid excessive ellipses (...) or awkward word spacing that causes robotic AI pauses.
         
         Create a rich, high-retention, and deeply engaging {duration_desc} focusing on ONE SINGLE specific topic/mystery: "{topic}".
         CRITICAL MANDATE FOR MEANINGFUL TITLE: DO NOT copy any example title. Avoid vague clickbait. The title MUST be 100% meaningful, descriptive, and clearly state the exact core mystery or subject of the video. It MUST be strictly DUAL-LANGUAGE in this exact format: "[Regional {language} Title] | [English Title]". First write the title in authentic {language} script, followed by a pipe (|), and then the English title. Maximum 100 characters total.
