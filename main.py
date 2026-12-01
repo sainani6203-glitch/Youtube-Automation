@@ -142,11 +142,11 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                     now_utc = datetime.datetime.utcnow()
                     
                     # Language-specific schedule timing:
-                    # Hindi channel -> Morning 10:00 AM IST = 04:30 UTC
+                    # Hindi channel -> Evening 7:30 PM IST = 14:00 UTC
                     # Telugu channel -> Evening 6:00 PM IST = 12:30 UTC
                     if language.lower() in ["hi", "hindi"]:
-                        publish_dt = now_utc.replace(hour=4, minute=30, second=0, microsecond=0)
-                        print(f"⏰ Hindi channel scheduled for morning: 10:00 AM IST (04:30 UTC)")
+                        publish_dt = now_utc.replace(hour=14, minute=0, second=0, microsecond=0)
+                        print(f"⏰ Hindi channel scheduled for evening prime time: 7:30 PM IST (14:00 UTC)")
                     else:
                         publish_dt = now_utc.replace(hour=12, minute=30, second=0, microsecond=0)
                         print(f"⏰ Telugu channel scheduled for evening: 6:00 PM IST (12:30 UTC)")

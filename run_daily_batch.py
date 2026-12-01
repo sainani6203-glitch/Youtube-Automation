@@ -63,18 +63,27 @@ def run_daily_batch():
         else:
             SHORT_SPACING_SECONDS = 600
 
-        # 2 Short Angles for balanced daily schedule (2 per channel)
-        short_angles = [
-            "shocking_fact",
-            "hidden_truth"
-        ]
+        # Determine short angles based on language (4 for Hindi, 2 for others)
+        if language.lower() == "hindi":
+            short_angles = [
+                "shocking_fact",
+                "hidden_truth",
+                "unsolved_mystery",
+                "bizarre_experiment"
+            ]
+        else:
+            short_angles = [
+                "shocking_fact",
+                "hidden_truth"
+            ]
 
-        # 2. Generate and upload 2 Shorts linked to the Long Video
+        # 2. Generate and upload Shorts linked to the Long Video
+        total_shorts = len(short_angles)
         for i, angle in enumerate(short_angles, 1):
-            print(f"\nWaiting {SHORT_SPACING_SECONDS // 60} minutes before uploading Short {i}/2 ({language} - {angle})...\n")
+            print(f"\nWaiting {SHORT_SPACING_SECONDS // 60} minutes before uploading Short {i}/{total_shorts} ({language} - {angle})...\n")
             time.sleep(SHORT_SPACING_SECONDS)
 
-            print(f"--- Generating Short {i}/2 [{angle}] ({language}): {today_topic} ---")
+            print(f"--- Generating Short {i}/{total_shorts} [{angle}] ({language}): {today_topic} ---")
             try:
                 short_res = run_pipeline(
                     video_type="short",
@@ -86,9 +95,9 @@ def run_daily_batch():
                 if not short_res:
                     print(f"[Warning] Short {i} pipeline for {language} returned no result, but continuing batch...")
                 else:
-                    print(f"[Success] Short {i}/2 published successfully ({language}).")
+                    print(f"[Success] Short {i}/{total_shorts} published successfully ({language}).")
             except Exception as e:
-                print(f"[Error] Short {i}/2 failed for {language}: {e}")
+                print(f"[Error] Short {i}/{total_shorts} failed for {language}: {e}")
                 continue
 
     print("==================================================")

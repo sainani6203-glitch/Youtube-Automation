@@ -59,6 +59,14 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         else:
             cta_example = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
 
+        # Add niche mandate for Hindi channel (Ancient Indian Mysteries)
+        niche_mandate = ""
+        if script_lang_name.lower() == "hindi":
+            niche_mandate = """
+        HINDI CHANNEL NICHE MANDATE (ANCIENT INDIAN MYSTERIES): For the Hindi channel, you MUST prioritize and focus deeply on Ancient Indian secrets, Vedic science, lost civilizations like Dwarka, the architectural marvels of ancient Indian temples (e.g., Kailasa Temple), and forgotten Indian legends. 
+        Connect these ancient wonders to scientific anomalies or spiritual depth that is yet to be fully understood by modern science. Use a tone of "Proud Indian Heritage" mixed with "Investigation of Unknown".
+        """
+
         cta_instruction = f"5. COMPLETE FACT CONCLUSION & CTA (FINAL SCENE): The final scene MUST first completely resolve and conclude the core fact with a striking punchline, followed immediately by this exact native curiosity-loop CTA: \"{cta_example}\""
         mid_cta_instruction = "6. MID-VIDEO RETENTION HOOK: Around scene 5, drop an intense secondary teaser to keep viewers locked in until the very end."
         
@@ -79,6 +87,8 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         prompt = f"""
         STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
         PUNCTUATION & VOICE PACE MANDATE: Use short, punchy sentences with natural commas and periods (.) for a smooth, fluent, and continuous speech flow. Avoid excessive ellipses (...) or awkward word spacing that causes robotic AI pauses.
+        
+        {niche_mandate}
         
         Create a viral, high-retention YouTube Short script as a teaser for the main topic: "{topic}".
         ZERO TEXTBOOK FACTS MANDATE: Do NOT include generic educational info. Only include bizarre anomalies, dark historical secrets, or science-defying mysteries that sound unbelievable.
@@ -114,6 +124,15 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         """
     else:
         duration_desc = "exact 2 to 3 minute high-retention documentary-style long-form YouTube video script (~350-400 words across exactly 14 scenes for punchy, fast-paced professional documentary pacing)"
+        
+        # Add niche mandate for Hindi channel (Ancient Indian Mysteries)
+        niche_mandate = ""
+        if script_lang_name.lower() == "hindi":
+            niche_mandate = """
+        HINDI CHANNEL NICHE MANDATE (ANCIENT INDIAN MYSTERIES): For the Hindi channel, you MUST prioritize and focus deeply on Ancient Indian secrets, Vedic science, lost civilizations like Dwarka, the architectural marvels of ancient Indian temples (e.g., Kailasa Temple), and forgotten Indian legends. 
+        Connect these ancient wonders to scientific anomalies or spiritual depth that is yet to be fully understood by modern science. Use a tone of "Proud Indian Heritage" mixed with "Investigation of Unknown".
+        """
+
         structure_desc = """
         Requirements & Investigative Structure (Total Exact 2 to 3 Minutes / ~350-400 Words across exactly 14 scenes):
         1. PART 1: HOOK & ENIGMA SETUP (Scenes 1-4) - Arresting hook and deep mystery introduction.
@@ -127,6 +146,8 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         prompt = f"""
         STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
         PUNCTUATION & VOICE PACE MANDATE: Use short, punchy sentences with natural commas and periods (.) for a smooth, fluent, and continuous speech flow. Avoid excessive ellipses (...) or awkward word spacing that causes robotic AI pauses.
+        
+        {niche_mandate}
         
         Create a rich, high-retention, and deeply engaging {duration_desc} focusing on ONE SINGLE specific topic/mystery: "{topic}".
         CRITICAL MANDATE FOR MEANINGFUL TITLE: DO NOT copy any example title. Avoid vague clickbait. The title MUST be 100% meaningful, descriptive, and clearly state the exact core mystery or subject of the video. It MUST be strictly DUAL-LANGUAGE in this exact format: "[Regional {language} Title] | [English Title]". First write the title in authentic {language} script, followed by a pipe (|), and then the English title. Maximum 100 characters total.
