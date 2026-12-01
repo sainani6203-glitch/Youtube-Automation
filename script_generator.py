@@ -53,11 +53,11 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
 
     if video_type == "short":
         if script_lang_name.lower() == "telugu":
-            cta_example = "ఇలాంటి మరిన్ని అద్భుతమైన రహస్యాలు తెలుసుకోవడానికి ఇప్పుడే మన ఛానెల్‌ని సబ్స్క్రైబ్ చేసుకోండి!"
+            cta_example = "ఈ వీడియో మీకు నచ్చితే తప్పకుండా లైక్ చేయండి, మరి ఇలాంటి అద్భుతమైన రహస్యాల కోసం మన ఛానెల్‌ని సబ్స్క్రైబ్ చేసుకోండి!"
         elif script_lang_name.lower() == "hindi":
-            cta_example = "ऐसे ही अनसुने रहस्यों को जानने के लिए अभी हमारे चैनल को सब्सक्राइब करें!"
+            cta_example = "अगर आपको यह वीडियो पसंद आया तो लाइक करें और ऐसे ही अनसुने रहस्यों के लिए चैनल को सब्सक्राइब करें!"
         else:
-            cta_example = "Subscribe right now to discover more unbelievable secrets like this!"
+            cta_example = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
 
         cta_instruction = f"5. COMPLETE FACT CONCLUSION & CTA (FINAL SCENE): The final scene MUST first completely resolve and conclude the core fact with a striking punchline, followed immediately by this exact native curiosity-loop CTA: \"{cta_example}\""
         mid_cta_instruction = "6. MID-VIDEO RETENTION HOOK: Around scene 5, drop an intense secondary teaser to keep viewers locked in until the very end."
@@ -118,7 +118,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         Requirements & Investigative Structure (Total Exact 2 to 3 Minutes / ~350-400 Words across exactly 14 scenes):
         1. PART 1: HOOK & ENIGMA SETUP (Scenes 1-4) - Arresting hook and deep mystery introduction.
         2. PART 2: CORE EVIDENCE & BACKSTORY (Scenes 5-10) - Exploration of historical records, key facts, and startling discoveries.
-        3. PART 3: UNRESOLVED CLIMAX & CTA (Scenes 11-14) - Deep analytical conclusion, unsolved questions, and a powerful professional documentary-style Call-to-Action in Scene 14 instructing viewers to subscribe and turn on notification bell.
+        3. PART 3: UNRESOLVED CLIMAX & CTA (Scenes 11-14) - Deep analytical conclusion, unsolved questions, and a powerful professional documentary-style Call-to-Action in Scene 14 instructing viewers to like the video, subscribe, and turn on notification bell.
         4. PACING: Exactly 14 scenes. Each scene in the "scenes" array MUST contain narration text of about 25-30 words to ensure fast-paced documentary visual variety (changing footage every 10-11 seconds).
         5. VISUAL KEYWORDS (STRICT PROOFS & MAPS): For each scene, explicitly include terms like "satellite map view", "archaeological excavation artifact closeup", "historical archive photography", or "ancient manuscript map".
         """
