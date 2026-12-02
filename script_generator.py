@@ -59,12 +59,16 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         else:
             cta_example = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
 
-        # Add niche mandate for Hindi channel (Ancient Indian Mysteries)
+        # Add niche mandates for channels
         niche_mandate = ""
         if script_lang_name.lower() == "hindi":
             niche_mandate = """
         HINDI CHANNEL NICHE MANDATE (ANCIENT INDIAN MYSTERIES): For the Hindi channel, you MUST prioritize and focus deeply on Ancient Indian secrets, Vedic science, lost civilizations like Dwarka, the architectural marvels of ancient Indian temples (e.g., Kailasa Temple), and forgotten Indian legends. 
         Connect these ancient wonders to scientific anomalies or spiritual depth that is yet to be fully understood by modern science. Use a tone of "Proud Indian Heritage" mixed with "Investigation of Unknown".
+        """
+        elif script_lang_name.lower() == "telugu":
+            niche_mandate = """
+        TELUGU SHORT NARRATIVE MANDATE: Write in crisp, fast-paced, and gripping pure Telugu (తెలుగు లిపి). Use hard-hitting direct address (e.g., "మీకు తెలుసా?", "ఇది నమ్మడానికి అసాధ్యంగా అనిపించవచ్చు..."). Zero textbook tone; make it sound like an urgent mystery documentary teaser.
         """
 
         cta_instruction = f"5. COMPLETE FACT CONCLUSION & CTA (FINAL SCENE): The final scene MUST first completely resolve and conclude the core fact with a striking punchline, followed immediately by this exact native curiosity-loop CTA: \"{cta_example}\""
@@ -123,25 +127,29 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         }}
         """
     else:
-        duration_desc = "exact 2 to 3 minute high-retention documentary-style long-form YouTube video script (~350-400 words across exactly 14 scenes for punchy, fast-paced professional documentary pacing)"
+        duration_desc = "exact 2 to 3 minute high-retention documentary-style long-form YouTube video script (~600-700 words across exactly 18 scenes for rich depth, deep step-by-step explanation, and professional documentary pacing)"
         
-        # Add niche mandate for Hindi channel (Ancient Indian Mysteries)
+        # Add niche mandates for channels
         niche_mandate = ""
         if script_lang_name.lower() == "hindi":
             niche_mandate = """
         HINDI CHANNEL NICHE MANDATE (ANCIENT INDIAN MYSTERIES): For the Hindi channel, you MUST prioritize and focus deeply on Ancient Indian secrets, Vedic science, lost civilizations like Dwarka, the architectural marvels of ancient Indian temples (e.g., Kailasa Temple), and forgotten Indian legends. 
         Connect these ancient wonders to scientific anomalies or spiritual depth that is yet to be fully understood by modern science. Use a tone of "Proud Indian Heritage" mixed with "Investigation of Unknown".
         """
+        elif script_lang_name.lower() == "telugu":
+            niche_mandate = """
+        TELUGU CHANNEL NARRATIVE MANDATE (ENGAGING DOCUMENTARY STYLE): For the Telugu channel, use rich, fluent, and captivating pure Telugu script (తెలుగు లిపి). Avoid literal textbook translations. Write with natural rhetorical flair and deep explanatory depth, as if a master documentary narrator is passionately explaining hidden world wonders, geographical mysteries, and historical secrets to the Telugu audience.
+        """
 
         structure_desc = """
-        Requirements & Investigative Structure (Total Exact 2 to 3 Minutes / ~350-400 Words across exactly 14 scenes):
-        1. PART 1: HOOK & ENIGMA SETUP (Scenes 1-4) - Arresting hook and deep mystery introduction.
-        2. PART 2: CORE EVIDENCE & BACKSTORY (Scenes 5-10) - Exploration of historical records, key facts, and startling discoveries.
-        3. PART 3: UNRESOLVED CLIMAX & CTA (Scenes 11-14) - Deep analytical conclusion, unsolved questions, and a powerful professional documentary-style Call-to-Action in Scene 14 instructing viewers to like the video, subscribe, and turn on notification bell.
-        4. PACING: Exactly 14 scenes. Each scene in the "scenes" array MUST contain narration text of about 25-30 words to ensure fast-paced documentary visual variety (changing footage every 10-11 seconds).
+        Requirements & Investigative Structure (Total Exact 2 to 3 Minutes / ~600-700 Words across exactly 18 scenes):
+        1. PART 1: HOOK & ENIGMA SETUP (Scenes 1-5) - Arresting hook and deep mystery introduction.
+        2. PART 2: CORE DEEP-DIVE & EVIDENCE (Scenes 6-13) - Exhaustive step-by-step exploration of historical background, technical/scientific anomalies, and startling discoveries. Every detail must be thoroughly explained rather than glossed over.
+        3. PART 3: UNRESOLVED CLIMAX & CTA (Scenes 14-18) - Deep analytical conclusion, unsolved questions, and a powerful professional documentary-style Call-to-Action in Scene 18 instructing viewers to like the video, subscribe, and turn on notification bell.
+        4. PACING: Exactly 18 scenes. Each scene in the "scenes" array MUST contain narration text of about 35-40 words to ensure thorough, high-depth explanation combined with fast-paced visual variety.
         5. VISUAL KEYWORDS (STRICT PROOFS & MAPS): For each scene, explicitly include terms like "satellite map view", "archaeological excavation artifact closeup", "historical archive photography", or "ancient manuscript map".
         """
-        json_scenes_example = ",\n".join([f'                {{"text": "Paragraph {i} with 25-30 words...", "visual_keyword": "keyword{i}"}}' for i in range(1, 15)])
+        json_scenes_example = ",\n".join([f'                {{"text": "Paragraph {i} with 35-40 words...", "visual_keyword": "keyword{i}"}}' for i in range(1, 19)])
 
         prompt = f"""
         STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
