@@ -4,7 +4,7 @@ import os
 from main import run_pipeline
 from generate_default_bgm import create_default_bgm
 from script_generator import generate_fresh_topic
-from config import TOPIC_SCHEDULE, LANGUAGES, BASE_DIR
+from config import TOPIC_SCHEDULE, LANGUAGES, BASE_DIR, get_category_theme
 from monitor_uploads import monitor_and_cleanup
 from comment_manager import check_and_reply_channel
 
@@ -28,16 +28,16 @@ def run_daily_batch():
     # Ensure default BGM exists
     create_default_bgm()
 
-    # Determine today's fresh topic based on category
     weekday = datetime.datetime.now().weekday()
-    category_theme = TOPIC_SCHEDULE.get(weekday, "Incredible Mysteries and Science Facts")
-    print(f"📂 Today's Category: {category_theme}")
 
     for idx, language in enumerate(LANGUAGES):
         print(f"\n==================================================")
         print(f"🌍 Processing Language Batch: {language}")
         print(f"==================================================")
         
+        category_theme = get_category_theme(language, weekday)
+        print(f"📂 Today's Category ({language}): {category_theme}")
+
         try:
             today_topic = generate_fresh_topic(category_theme, language)
             print(f"🎯 Generated Fresh Topic ({language}): {today_topic}")

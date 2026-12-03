@@ -1,7 +1,7 @@
 import os
 import datetime
 import json
-from config import TOPIC_SCHEDULE, READY_TO_REVIEW_DIR, AUTOMATION_MODE, DEFAULT_LANGUAGE, CATEGORY_PLAYLISTS, BASE_DIR
+from config import TOPIC_SCHEDULE, READY_TO_REVIEW_DIR, AUTOMATION_MODE, DEFAULT_LANGUAGE, CATEGORY_PLAYLISTS, BASE_DIR, get_category_theme
 from script_generator import generate_video_script, generate_fresh_topic
 from tts_engine import create_voiceover_scenes_sync
 from media_fetcher import fetch_stock_video
@@ -38,7 +38,7 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
     print("==================================================")
     
     weekday = datetime.datetime.now().weekday()
-    category_theme = TOPIC_SCHEDULE.get(weekday, "Incredible Mysteries and Science Facts")
+    category_theme = get_category_theme(language, weekday)
 
     # 1. Determine Topic based on Day of Week or Custom Topic
     if custom_topic:
@@ -179,7 +179,8 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
             
             # Add video to category playlist automatically (Long videos only)
             if video_id and video_type == "long":
-                category_theme = TOPIC_SCHEDULE.get(datetime.datetime.now().weekday(), "")
+                weekday = datetime.datetime.now().weekday()
+                category_theme = get_category_theme(language, weekday)
                 playlists_map = CATEGORY_PLAYLISTS
                 if isinstance(playlists_map.get(language), dict):
                     playlist_id = playlists_map.get(language, {}).get(category_theme, "")
@@ -203,7 +204,7 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                 print("⏳ Waiting 15 seconds for video processing before uploading thumbnail...")
                 time.sleep(15)
                 weekday = datetime.datetime.now().weekday()
-                category_theme = TOPIC_SCHEDULE.get(weekday, "Incredible Mysteries and Science Facts")
+                category_theme = get_category_theme(language, weekday)
                 is_vertical = (video_type == "short")
                 thumb_path = generate_thumbnail(script_data.get("title"), category=category_theme, vertical=is_vertical, language=language)
                 upload_thumbnail(video_id, thumb_path, language=language)

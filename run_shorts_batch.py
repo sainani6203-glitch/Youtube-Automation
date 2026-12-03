@@ -4,7 +4,7 @@ import os
 from main import run_pipeline
 from generate_default_bgm import create_default_bgm
 from script_generator import generate_fresh_topic
-from config import TOPIC_SCHEDULE, LANGUAGES
+from config import TOPIC_SCHEDULE, LANGUAGES, get_category_theme
 from monitor_uploads import monitor_and_cleanup
 
 def run_shorts_only_batch():
@@ -16,8 +16,6 @@ def run_shorts_only_batch():
     create_default_bgm()
 
     weekday = datetime.datetime.now().weekday()
-    category_theme = TOPIC_SCHEDULE.get(weekday, "Incredible Mysteries and Science Facts")
-    print(f"📂 Today's Category: {category_theme}")
 
     for idx, language in enumerate(LANGUAGES):
         if idx > 0:
@@ -28,11 +26,14 @@ def run_shorts_only_batch():
         print(f"🌍 Processing Language Batch (Shorts Only): {language}")
         print(f"==================================================")
         
+        category_theme = get_category_theme(language, weekday)
+        print(f"📂 Today's Category ({language}): {category_theme}")
+
         try:
             today_topic = generate_fresh_topic(category_theme, language)
             print(f"🎯 Generated Fresh Topic ({language}): {today_topic}")
         except Exception as e:
-            print(f"[Warning] Fresh topic generation failed for {language}: {e}")
+            print(f"[Warning] Fresh topic generation failed for {language}, using category theme: {e}")
             today_topic = category_theme
 
         short_angles = [

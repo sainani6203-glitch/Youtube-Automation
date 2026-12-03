@@ -20,16 +20,33 @@ ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 for d in [OUTPUT_DIR, READY_TO_REVIEW_DIR, ASSETS_DIR]:
     os.makedirs(d, exist_ok=True)
 
-# Topic Rotation Schedule (Focused on 100% World Geography & Earth Wonders Niche)
+# Topic Rotation Schedule (Language-Specific Niches)
 TOPIC_SCHEDULE = {
-    0: "World Geography & Secret Earth Wonders",       # Monday
-    1: "World Geography & Secret Earth Wonders",       # Tuesday
-    2: "World Geography & Secret Earth Wonders",       # Wednesday
-    3: "World Geography & Secret Earth Wonders",       # Thursday
-    4: "World Geography & Secret Earth Wonders",       # Friday
-    5: "World Geography & Secret Earth Wonders",       # Saturday
-    6: "World Geography & Secret Earth Wonders",       # Sunday
+    "Telugu": {
+        0: "World Geography & Secret Earth Wonders",       # Monday
+        1: "World Geography & Secret Earth Wonders",       # Tuesday
+        2: "World Geography & Secret Earth Wonders",       # Wednesday
+        3: "World Geography & Secret Earth Wonders",       # Thursday
+        4: "World Geography & Secret Earth Wonders",       # Friday
+        5: "World Geography & Secret Earth Wonders",       # Saturday
+        6: "World Geography & Secret Earth Wonders",       # Sunday
+    },
+    "Hindi": {
+        0: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Monday
+        1: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Tuesday
+        2: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Wednesday
+        3: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Thursday
+        4: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Friday
+        5: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Saturday
+        6: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Sunday
+    }
 }
+
+def get_category_theme(language: str, weekday: int) -> str:
+    lang_schedules = TOPIC_SCHEDULE.get(language, TOPIC_SCHEDULE.get("Telugu", {}))
+    if isinstance(lang_schedules, dict):
+        return lang_schedules.get(weekday, "Incredible Mysteries and Science Facts")
+    return "Incredible Mysteries and Science Facts"
 
 # YouTube Playlist IDs (Language-specific)
 CATEGORY_PLAYLISTS = {
