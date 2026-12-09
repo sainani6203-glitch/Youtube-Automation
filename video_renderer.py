@@ -451,13 +451,13 @@ def render_video(audio_path: str, video_clips_paths: list, output_path: str, vid
             try:
                 sub_clip = safe_text_clip(
                     text_content=txt[:120] + ("..." if len(txt) > 120 else ""),
-                    font_size=38 if video_type == "short" else 42,
+                    font_size=38 if video_type == "short" else 35,
                     color='white',
                     stroke_color='black',
                     stroke_width=3,
                     size=(width - 120, None)
                 )
-                y_pos = 220 if video_type == "short" else height - 200
+                y_pos = 220 if video_type == "short" else height - 260
                 sub_clip = set_pos(sub_clip, ('center', y_pos))
                 sub_clip = set_dur(sub_clip, max(0.8, end_t - start_t))
                 sub_clip = set_start(sub_clip, start_t)

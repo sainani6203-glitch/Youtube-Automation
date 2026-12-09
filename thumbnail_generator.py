@@ -5,7 +5,13 @@ import random
 import time
 import urllib.parse
 from playwright.sync_api import sync_playwright
-from config import READY_TO_REVIEW_DIR, PEXELS_API_KEY
+from config import READY_TO_REVIEW_DIR, PEXELS_API_KEY, OPENAI_API_KEY
+
+try:
+    from openai import OpenAI
+    openai_thumbnail_client = OpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else None
+except ImportError:
+    openai_thumbnail_client = None
 
 def format_title_into_lines(text: str, max_words_per_line: int = 5) -> list:
     """Splits a long thumbnail title into punchy multi-line chunks for high CTR."""
@@ -97,6 +103,32 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
     if thumbnail_text.endswith("..."):
         thumbnail_text = thumbnail_text[:-3].strip()
 
+    # Use OpenAI GPT-4o-mini to generate an ultra-catchy high-CTR thumbnail hook text in regional language if available
+    if openai_thumbnail_client:
+        try:
+            print(f"🤖 Generating high-CTR thumbnail hook text using OpenAI GPT-4o-mini for language: {language}...")
+            response = openai_thumbnail_client.chat.completions.create(
+                model="gpt-4o-mini",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": f"You are a YouTube thumbnail expert. Create an ultra-short, high-CTR curiosity hook (maximum 4-5 words) in pure {language} script that instantly provokes shock or curiosity based on the given title. Return ONLY the short text, no quotes."
+                    },
+                    {
+                        "role": "user",
+                        "content": clean_title
+                    }
+                ],
+                temperature=0.7,
+                max_tokens=30
+            }
+            ai_hook = response.choices[0].message.content.strip()
+            if ai_hook and len(ai_hook) < 40:
+                thumbnail_text = ai_hook
+                print(f"   -> OpenAI Thumbnail Hook Generated: '{thumbnail_text}'")
+        except Exception as oai_err:
+            print(f"[Warning] OpenAI thumbnail hook generation failed, falling back to title: {oai_err}")
+
     # Add context-aware high-CTR curiosity emoji if not already present
     all_emojis = ["😱", "🤯", "🚨", "🔥", "💥", "🌌", "🚀", "🪐", "🔭", "✨", "🏛️", "🗿", "🗝️", "🔍", "⚡", "🧠", "👁️", "🎭", "⚠️", "🤫"]
     if not any(e in thumbnail_text for e in all_emojis):
@@ -115,8 +147,31 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
     bg_local_path = os.path.abspath(os.path.join(READY_TO_REVIEW_DIR, "temp_bg.jpg"))
     downloaded_bg = False
 
-    # Try Pexels Photos API first for lightning-fast, high-quality real photography
-    if PEXELS_API_KEY and PEXELS_API_KEY != "your_pexels_api_key_here":
+    # Try OpenAI DALL-E 3 first for ultra-realistic cinematic AI background if client is available
+    if openai_thumbnail_client:
+        try:
+            print(f"🎨 Generating cinematic thumbnail background using OpenAI DALL-E 3 for: '{ai_subject}'...")
+            dalle_prompt = f"An ultra-vibrant, cinematic, high-CTR YouTube thumbnail background about {ai_subject}. Dramatic lighting, electric cyan and gold accents, highly detailed, 8k resolution, professional photography style, no text."
+            response = openai_thumbnail_client.images.generate(
+                model="dall-e-3",
+                prompt=dalle_prompt,
+                size="1024x1024",
+                quality="standard",
+                n=1
+            )
+            image_url = response.data[0].url
+            if image_url:
+                img_dl = requests.get(image_url, timeout=20)
+                if img_dl.status_code == 200:
+                    with open(bg_local_path, "wb") as f:
+                        f.write(img_dl.content)
+                    downloaded_bg = True
+                    print(f"   -> [OpenAI DALL-E 3 Background Success]")
+        except Exception as dalle_err:
+            print(f"[Warning] DALL-E 3 background generation failed, falling back to Pexels/Pollinations: {dalle_err}")
+
+    # Try Pexels Photos API next if DALL-E didn't run
+    if not downloaded_bg and PEXELS_API_KEY and PEXELS_API_KEY != "your_pexels_api_key_here":
         try:
             print(f"📥 Fetching background photo from Pexels for thumbnail: '{ai_subject}'...")
             headers = {"Authorization": PEXELS_API_KEY}
@@ -138,7 +193,7 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
         except Exception as p_err:
             print(f"[Warning] Pexels photo fetch failed: {p_err}")
 
-    # Fallback to Pollinations.ai if Pexels didn't provide a photo
+    # Fallback to Pollinations.ai if neither provided a photo
     if not downloaded_bg:
         try:
             ai_prompt = f"extremely colorful vibrant glowing neon photography of {ai_subject}, bright vivid saturated colors, electric cyan and gold accents, crisp sharp focus, stunning viral YouTube thumbnail style, masterpiece"

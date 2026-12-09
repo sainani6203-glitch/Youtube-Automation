@@ -141,15 +141,38 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                     print("🚀 Fully-automated batch mode: Uploading with scheduled publishing...")
                     now_utc = datetime.datetime.utcnow()
                     
-                    # Language-specific schedule timing:
-                    # Hindi channel -> Evening 7:30 PM IST = 14:00 UTC
-                    # Telugu channel -> Evening 6:00 PM IST = 12:30 UTC
+                    # Language-specific & type-specific schedule timing (IST converted to UTC):
+                    # Hindi channel -> Evening prime time: 7:30 PM IST (14:00 UTC)
+                    # Telugu channel:
+                    #   - Long Video: 7:00 PM IST = 13:30 UTC
+                    #   - Short 1 (shocking_fact): 11:00 AM IST = 05:30 UTC
+                    #   - Short 2 (hidden_truth): 4:00 PM IST = 10:30 UTC
                     if language.lower() in ["hi", "hindi"]:
-                        publish_dt = now_utc.replace(hour=14, minute=0, second=0, microsecond=0)
-                        print(f"⏰ Hindi channel scheduled for evening prime time: 7:30 PM IST (14:00 UTC)")
+                        if video_type == "long":
+                            publish_dt = now_utc.replace(hour=14, minute=0, second=0, microsecond=0)
+                            print(f"⏰ Hindi Long Video scheduled for prime time: 7:30 PM IST (14:00 UTC)")
+                        elif short_angle == "shocking_fact":
+                            publish_dt = now_utc.replace(hour=4, minute=0, second=0, microsecond=0)
+                            print(f"⏰ Hindi Short 1 (Shocking Fact) scheduled for: 9:30 AM IST (04:00 UTC)")
+                        elif short_angle == "hidden_truth":
+                            publish_dt = now_utc.replace(hour=7, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Hindi Short 2 (Hidden Truth) scheduled for: 1:00 PM IST (07:30 UTC)")
+                        elif short_angle == "unsolved_mystery":
+                            publish_dt = now_utc.replace(hour=11, minute=0, second=0, microsecond=0)
+                            print(f"⏰ Hindi Short 3 (Unsolved Mystery) scheduled for: 4:30 PM IST (11:00 UTC)")
+                        else:
+                            publish_dt = now_utc.replace(hour=15, minute=0, second=0, microsecond=0)
+                            print(f"⏰ Hindi Short 4 (Bizarre Experiment) scheduled for: 8:30 PM IST (15:00 UTC)")
                     else:
-                        publish_dt = now_utc.replace(hour=12, minute=30, second=0, microsecond=0)
-                        print(f"⏰ Telugu channel scheduled for evening: 6:00 PM IST (12:30 UTC)")
+                        if video_type == "long":
+                            publish_dt = now_utc.replace(hour=13, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Telugu Long Video scheduled for: 7:00 PM IST (13:30 UTC)")
+                        elif short_angle == "shocking_fact":
+                            publish_dt = now_utc.replace(hour=5, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Telugu Short 1 (Shocking Fact) scheduled for: 11:00 AM IST (05:30 UTC)")
+                        else:
+                            publish_dt = now_utc.replace(hour=10, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Telugu Short 2 (Hidden Truth) scheduled for: 4:00 PM IST (10:30 UTC)")
 
                     if now_utc >= publish_dt:
                         publish_dt += datetime.timedelta(days=1)
