@@ -121,7 +121,7 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
                 ],
                 temperature=0.7,
                 max_tokens=30
-            }
+            )
             ai_hook = response.choices[0].message.content.strip()
             if ai_hook and len(ai_hook) < 40:
                 thumbnail_text = ai_hook
