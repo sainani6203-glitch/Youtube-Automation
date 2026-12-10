@@ -9,22 +9,22 @@ from gtts import gTTS
 VOICE_MAP = {
     "en": "en-US-ChristopherNeural",     # Authoritative male voice for English
     "te": "te-IN-MohanNeural",           # Authoritative male voice for Telugu
-    "hi": "hi-IN-MadhurNeural",          # Authoritative male voice for Hindi
+    "hi": "hi-IN-SwaraNeural",           # Expressive female neural voice for Hindi
     "english": "en-US-ChristopherNeural",
     "telugu": "te-IN-MohanNeural",
-    "hindi": "hi-IN-MadhurNeural"
+    "hindi": "hi-IN-SwaraNeural"
 }
 
-async def generate_voiceover_edge(text: str, output_audio_path: str, language: str = "en"):
+async def generate_voiceover_edge(text: str, output_audio_path: str, language: str = "en", video_type: str = "long"):
     """
     Generates speech audio using edge-tts neural voices in one continuous stream.
     """
     voice = VOICE_MAP.get(language.lower(), "en-US-ChristopherNeural")
     lang_lower = language.lower()
     if lang_lower in ["hi", "hindi"]:
-        rate_str = "+6%"
+        rate_str = "+3%" if video_type.lower() == "long" else "+6%"
     elif lang_lower in ["te", "telugu"]:
-        rate_str = "+5%"
+        rate_str = "+3%" if video_type.lower() == "long" else "+5%"
     else:
         rate_str = "+3%"
     
@@ -111,21 +111,21 @@ def generate_voiceover_openai(text: str, output_audio_path: str):
     response.stream_to_file(output_audio_path)
     return output_audio_path
 
-async def generate_voiceover(text: str, output_audio_path: str, language: str = "en"):
+async def generate_voiceover(text: str, output_audio_path: str, language: str = "en", video_type: str = "long"):
     """
     Generates speech audio using edge-tts neural voices.
     Fallback chain: edge-tts retry -> OpenAI TTS (onyx natural male voice) -> pyttsx3 (Free Offline male voice) -> gTTS.
     """
     lang_lower = language.lower()
     try:
-        await generate_voiceover_edge(text, output_audio_path, language)
+        await generate_voiceover_edge(text, output_audio_path, language, video_type)
         print(f"[Success] Generated voiceover via edge-tts: {output_audio_path}")
         return output_audio_path
     except Exception as e:
         print(f"[Warning] edge-tts failed ({e}). Attempting retry...")
         try:
             await asyncio.sleep(5)
-            await generate_voiceover_edge(text, output_audio_path, language)
+            await generate_voiceover_edge(text, output_audio_path, language, video_type)
             print(f"[Success] Generated voiceover via edge-tts on retry: {output_audio_path}")
             return output_audio_path
         except Exception as e2:
@@ -146,17 +146,17 @@ async def generate_voiceover(text: str, output_audio_path: str, language: str = 
                     print(f"[Success] Generated voiceover via gTTS fallback: {output_audio_path}")
                     return output_audio_path
 
-def create_voiceover_sync(text: str, output_audio_path: str, language: str = "en"):
+def create_voiceover_sync(text: str, output_audio_path: str, language: str = "en", video_type: str = "long"):
     """Synchronous wrapper for generate_voiceover"""
-    asyncio.run(generate_voiceover(text, output_audio_path, language))
+    asyncio.run(generate_voiceover(text, output_audio_path, language, video_type))
 
-async def generate_voiceover_scenes_edge(scenes: list, output_audio_path: str, language: str = "en"):
+async def generate_voiceover_scenes_edge(scenes: list, output_audio_path: str, language: str = "en", video_type: str = "long"):
     voice = VOICE_MAP.get(language.lower(), "en-US-ChristopherNeural")
     lang_lower = language.lower()
     if lang_lower in ["hi", "hindi"]:
-        rate_str = "+6%"
+        rate_str = "+3%" if video_type.lower() == "long" else "+6%"
     elif lang_lower in ["te", "telugu"]:
-        rate_str = "+5%"
+        rate_str = "+3%" if video_type.lower() == "long" else "+5%"
     else:
         rate_str = "+3%"
     
@@ -352,16 +352,16 @@ def generate_voiceover_scenes_gtts(scenes: list, output_audio_path: str, languag
         
     return output_audio_path
 
-async def generate_voiceover_scenes(scenes: list, output_audio_path: str, language: str = "en"):
+async def generate_voiceover_scenes(scenes: list, output_audio_path: str, language: str = "en", video_type: str = "long"):
     try:
-        await generate_voiceover_scenes_edge(scenes, output_audio_path, language)
+        await generate_voiceover_scenes_edge(scenes, output_audio_path, language, video_type)
         print(f"[Success] Generated synchronized voiceover scenes via edge-tts: {output_audio_path}")
         return output_audio_path
     except Exception as e:
         print(f"[Warning] edge-tts scenes generation failed ({e}). Attempting retry...")
         try:
             await asyncio.sleep(3)
-            await generate_voiceover_scenes_edge(scenes, output_audio_path, language)
+            await generate_voiceover_scenes_edge(scenes, output_audio_path, language, video_type)
             print(f"[Success] Generated synchronized voiceover scenes via edge-tts on retry: {output_audio_path}")
             return output_audio_path
         except Exception as e2:
@@ -382,9 +382,9 @@ async def generate_voiceover_scenes(scenes: list, output_audio_path: str, langua
                     print(f"[Success] Generated synchronized voiceover scenes via gTTS fallback: {output_audio_path}")
                     return output_audio_path
 
-def create_voiceover_scenes_sync(scenes: list, output_audio_path: str, language: str = "en"):
+def create_voiceover_scenes_sync(scenes: list, output_audio_path: str, language: str = "en", video_type: str = "long"):
     """Synchronous wrapper for generate_voiceover_scenes with exact timing calculation"""
-    asyncio.run(generate_voiceover_scenes(scenes, output_audio_path, language))
+    asyncio.run(generate_voiceover_scenes(scenes, output_audio_path, language, video_type))
 
 if __name__ == "__main__":
     print("Testing TTS Engine with fallback...")

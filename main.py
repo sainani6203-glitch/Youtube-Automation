@@ -69,7 +69,7 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
     audio_filename = f"audio_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.mp3"
     audio_path = os.path.join(READY_TO_REVIEW_DIR, audio_filename)
     try:
-        create_voiceover_scenes_sync(scenes, audio_path, language)
+        create_voiceover_scenes_sync(scenes, audio_path, language, video_type=video_type)
         print(f"   -> Audio saved: {audio_path}")
     except Exception as e:
         print(f"[Error] Failed to generate voiceover: {e}")
