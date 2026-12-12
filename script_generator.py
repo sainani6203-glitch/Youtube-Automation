@@ -127,29 +127,28 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         }}
         """
     else:
-        duration_desc = "exact 2 to 3 minute high-retention documentary-style long-form YouTube video script (~600-700 words across exactly 18 scenes for rich depth, deep step-by-step explanation, and professional documentary pacing)"
+        duration_desc = "comprehensive 5 to 8 minute high-retention World Geography documentary script (~900-1200 words across exactly 60 scenes to ensure visuals change every 5 seconds for maximum cinematic engagement)"
         
         # Add niche mandates for channels
-        niche_mandate = ""
-        if script_lang_name.lower() == "hindi":
-            niche_mandate = """
-        HINDI CHANNEL NICHE MANDATE (ANCIENT INDIAN MYSTERIES): For the Hindi channel, you MUST prioritize and focus deeply on Ancient Indian secrets, Vedic science, lost civilizations like Dwarka, the architectural marvels of ancient Indian temples (e.g., Kailasa Temple), and forgotten Indian legends. 
-        Connect these ancient wonders to scientific anomalies or spiritual depth that is yet to be fully understood by modern science. Use a tone of "Proud Indian Heritage" mixed with "Investigation of Unknown".
-        """
-        elif script_lang_name.lower() == "telugu":
-            niche_mandate = """
-        TELUGU CHANNEL NARRATIVE MANDATE (ENGAGING DOCUMENTARY STYLE): For the Telugu channel, use rich, fluent, and captivating pure Telugu script (తెలుగు లిపి). Avoid literal textbook translations. Write with natural rhetorical flair and deep explanatory depth, as if a master documentary narrator is passionately explaining hidden world wonders, geographical mysteries, and historical secrets to the Telugu audience.
+        niche_mandate = """
+        WORLD GEOGRAPHY CHANNEL MANDATE: You are an expert YouTube content strategist and professional documentary scriptwriter for a World Geography channel.
+        - TONE: Professional National Geographic / Discovery Channel style. Simple, natural spoken Telugu.
+        - FACT CHECK: Prioritize reliable, verified geographical facts, measurements, and scientific explanations. No invented facts.
+        - ENGAGEMENT: Use conversational Telugu, avoid textbook language, and maintain high tension/curiosity throughout.
         """
 
         structure_desc = """
-        Requirements & Investigative Structure (Total Exact 2 to 3 Minutes / ~600-700 Words across exactly 18 scenes):
-        1. PART 1: HOOK & ENIGMA SETUP (Scenes 1-5) - Arresting hook and deep mystery introduction.
-        2. PART 2: CORE DEEP-DIVE & EVIDENCE (Scenes 6-13) - Exhaustive step-by-step exploration of historical background, technical/scientific anomalies, and startling discoveries. Every detail must be thoroughly explained rather than glossed over.
-        3. PART 3: UNRESOLVED CLIMAX & CTA (Scenes 14-18) - Deep analytical conclusion, unsolved questions, and a powerful professional documentary-style Call-to-Action in Scene 18 instructing viewers to like the video, subscribe, and turn on notification bell.
-        4. PACING: Exactly 18 scenes. Each scene in the "scenes" array MUST contain narration text of about 35-40 words to ensure thorough, high-depth explanation combined with fast-paced visual variety.
-        5. VISUAL KEYWORDS (STRICT PROOFS & MAPS): For each scene, explicitly include terms like "satellite map view", "archaeological excavation artifact closeup", "historical archive photography", or "ancient manuscript map".
+        Requirements & Strict Structural Timings (Total ~60 scenes, visuals changing every 5s):
+        1. 0–5 SECONDS (Scene 1): Powerful curiosity hook - Start directly with a hard-hitting, mind-bending statement.
+        2. 5–20 SECONDS (Scenes 2-4): Mystery / Interesting Question - Introduce the core mystery or a question that hooks the viewer.
+        3. 20–60 SECONDS (Scenes 5-12): Location & Background - Explain the geographical location and historical context.
+        4. MAIN SECTION (Scenes 13-50): Deep Storytelling & Facts - Explain the topic through immersive storytelling, surprising facts, scientific anomalies, and geographical comparisons.
+        5. THROUGHOUT: Sprinkle interesting questions and curiosity-loop hooks.
+        6. ENDING (Scenes 51-60): Memorable Conclusion & Natural CTA - Resolution of the topic followed by a professional documentary-style subscribe request.
+        7. PACING: Exactly 60 scenes total. Each scene narration MUST be ~20 words to strictly hit the 5-second visual change mark.
+        8. VISUAL KEYWORDS: Detailed cinematic prompts (e.g., "aerial drone shot of Himalayas sunset", "4k photorealistic ancient stone texture").
         """
-        json_scenes_example = ",\n".join([f'                {{"text": "Paragraph {i} with 35-40 words...", "visual_keyword": "keyword{i}"}}' for i in range(1, 19)])
+        json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i} (~20 words)...", "visual_keyword": "keyword{i}"}}' for i in range(1, 61)])
 
         prompt = f"""
         STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
@@ -213,7 +212,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     pass
             raise e
 
-    # 1. Try Gemini first as primary provider
+    # 1. Try Gemini first as primary provider for the SCRIPT content
     if not text_result and GEMINI_API_KEY:
         model_names = [
             "gemini-1.5-flash",
@@ -275,61 +274,59 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     time.sleep(3)
             if success_groq:
                 try:
-                    return parse_json_safely(text_result)
-                except Exception as jde:
-                    print(f"[Warning] Groq JSON output was truncated/invalid ({jde}), trying next model...")
+                    text_result = text_result
+                    break # Success
+                except Exception:
                     text_result = None
                     continue
 
-    # 3. Try Local Ollama second fallback
-    if not text_result and ollama_client:
+    # 3. Use OpenAI (ChatGPT) strictly for Title & Description optimization or as a script fallback
+    if openai_client:
         try:
-            print("[Info] Generating script using Local Ollama (llama3)...")
-            completion = ollama_client.chat.completions.create(
-                model="llama3",
-                messages=[
-                    {"role": "system", "content": "You are a professional YouTube scriptwriter and JSON generator. Return ONLY valid JSON."},
-                    {"role": "user", "content": prompt}
-                ],
-                temperature=0.7,
-                max_tokens=max_tokens_val
-            )
-            text_result = completion.choices[0].message.content.strip()
-            print("[Success] Generated script via Local Ollama.")
-
-            try:
+            # If we already have a script from Gemini/Groq, let's use ChatGPT to "polish" only the Title and Description
+            if text_result:
+                print("[Info] Polishing titles and descriptions using OpenAI (gpt-4o-mini)...")
+                existing_data = parse_json_safely(text_result)
+                polish_prompt = f"""
+                You are a YouTube SEO expert. Optimize the following YouTube metadata for maximum CTR and searchability.
+                Original Title: {existing_data.get('title')}
+                Original Description: {existing_data.get('description')}
+                
+                Requirements:
+                - Title must be DUAL-LANGUAGE: [Regional {language} Title] | [English Title].
+                - Description must be detailed with timestamps and SEO hashtags.
+                - Do NOT change the 'scenes' content.
+                
+                Return ONLY the updated JSON with optimized 'title' and 'description'.
+                """
+                polish_res = openai_client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[{"role": "user", "content": polish_prompt}],
+                    response_format={ "type": "json_object" }
+                )
+                polished_json = json.loads(polish_res.choices[0].message.content)
+                existing_data['title'] = polished_json.get('title', existing_data['title'])
+                existing_data['description'] = polished_json.get('description', existing_data['description'])
+                return existing_data
+            else:
+                # Fallback: if Gemini/Groq failed, use OpenAI for everything
+                print("[Info] Primary providers failed, using OpenAI for full script generation...")
+                completion = openai_client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.7,
+                    max_tokens=max_tokens_val
+                )
+                text_result = completion.choices[0].message.content.strip()
                 return parse_json_safely(text_result)
-            except Exception as jde:
-                print(f"[Warning] Local Ollama JSON output was truncated/invalid ({jde}), falling back to OpenAI...")
-                text_result = None
         except Exception as e:
-            print(f"[Note] Local Ollama generation failed ({e}), falling back to OpenAI...")
-            text_result = None
+            print(f"[Note] OpenAI polish/fallback failed ({e})")
+            if text_result: return parse_json_safely(text_result)
 
-    # 4. Fallback to OpenAI GPT-4o-mini if others failed
-    if not text_result and openai_client:
-        try:
-            print("[Info] Generating script using OpenAI (gpt-4o-mini)...")
-            completion = openai_client.chat.completions.create(
-                model="gpt-4o-mini",
-                messages=[
-                    {"role": "system", "content": "You are a professional YouTube scriptwriter and JSON generator. Return ONLY valid JSON."},
-                    {"role": "user", "content": prompt}
-                ],
-                temperature=0.7,
-                max_tokens=max_tokens_val
-            )
-            text_result = completion.choices[0].message.content.strip()
-            print("[Success] Generated script via OpenAI.")
+    if not text_result:
+        raise RuntimeError("All LLM providers (Gemini, Groq, OpenAI) reached quota limits or failed.")
 
-            try:
-                return parse_json_safely(text_result)
-            except Exception as jde:
-                print(f"[Warning] OpenAI JSON output was truncated/invalid ({jde}).")
-                text_result = None
-        except Exception as e:
-            print(f"[Note] OpenAI generation failed ({e})")
-            text_result = None
+    return parse_json_safely(text_result)
 
     if not text_result:
         raise RuntimeError("All LLM providers (Gemini, Groq, Ollama, OpenAI) reached quota limits or failed.")

@@ -151,12 +151,12 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
     if openai_thumbnail_client:
         try:
             print(f"🎨 Generating cinematic thumbnail background using OpenAI DALL-E 3 for: '{ai_subject}'...")
-            dalle_prompt = f"An ultra-vibrant, cinematic, high-CTR YouTube thumbnail background about {ai_subject}. Dramatic lighting, electric cyan and gold accents, highly detailed, 8k resolution, professional photography style, no text."
+            dalle_prompt = f"An ultra-realistic cinematic documentary photography background about {ai_subject}. Professional National Geographic-style visual quality, dramatic but realistic lighting, high contrast, clear subject separation. Extremely detailed, 8k resolution, professional photography style, no text, no letters, no logos, unique composition."
             response = openai_thumbnail_client.images.generate(
                 model="dall-e-3",
                 prompt=dalle_prompt,
                 size="1024x1024",
-                quality="standard",
+                quality="hd",
                 n=1
             )
             image_url = response.data[0].url
