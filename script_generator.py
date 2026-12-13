@@ -212,7 +212,36 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     pass
             raise e
 
-    # 1. Try Groq models first as primary provider for script generation
+    # 1. Try OpenAI (ChatGPT) first as primary provider for script generation
+    if not text_result and openai_client:
+        openai_models = ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"]
+        import time
+        for o_model in openai_models:
+            success_openai = False
+            for attempt in range(2):
+                try:
+                    print(f"[Info] Generating script using OpenAI ({o_model}) [attempt {attempt+1}]...")
+                    completion = openai_client.chat.completions.create(
+                        model=o_model,
+                        messages=[
+                            {"role": "system", "content": "You are a professional YouTube scriptwriter and JSON generator. Return ONLY valid JSON."},
+                            {"role": "user", "content": prompt}
+                        ],
+                        temperature=0.7,
+                        max_tokens=max_tokens_val,
+                        response_format={ "type": "json_object" }
+                    )
+                    text_result = completion.choices[0].message.content.strip()
+                    print(f"[Success] Generated script via OpenAI ({o_model}).")
+                    success_openai = True
+                    break
+                except Exception as e:
+                    print(f"[Note] OpenAI model '{o_model}' attempt {attempt+1} failed ({e})")
+                    time.sleep(3)
+            if success_openai:
+                break
+
+    # 2. Try Groq models as secondary fallback for script generation
     if not text_result and groq_client:
         groq_models = [
             "qwen/qwen3.8-27b",
@@ -244,7 +273,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
             if success_groq:
                 break
 
-    # 2. Try Gemini as fallback if Groq didn't produce a result
+    # 3. Try Gemini as final fallback if OpenAI/Groq didn't produce a result
     if not text_result and GEMINI_API_KEY:
         model_names = [
             "gemini-2.5-flash",
@@ -281,56 +310,8 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         if response and response.text:
             text_result = response.text.strip()
 
-    # 3. Use OpenAI (ChatGPT) strictly for Title & Description optimization or as a script fallback
-    if openai_client:
-        try:
-            # If we already have a script from Gemini/Groq, let's use ChatGPT to "polish" only the Title and Description
-            if text_result:
-                print("[Info] Polishing titles and descriptions using OpenAI (gpt-4o-mini)...")
-                existing_data = parse_json_safely(text_result)
-                polish_prompt = f"""
-                You are a YouTube SEO expert. Optimize the following YouTube metadata for maximum CTR and searchability.
-                Original Title: {existing_data.get('title')}
-                Original Description: {existing_data.get('description')}
-                
-                Requirements:
-                - Title must be DUAL-LANGUAGE: [Regional {language} Title] | [English Title].
-                - Description must be detailed with timestamps and SEO hashtags.
-                - Do NOT change the 'scenes' content.
-                
-                Return ONLY the updated JSON with optimized 'title' and 'description'.
-                """
-                polish_res = openai_client.chat.completions.create(
-                    model="gpt-4o-mini",
-                    messages=[{"role": "user", "content": polish_prompt}],
-                    response_format={ "type": "json_object" }
-                )
-                polished_json = json.loads(polish_res.choices[0].message.content)
-                existing_data['title'] = polished_json.get('title', existing_data['title'])
-                existing_data['description'] = polished_json.get('description', existing_data['description'])
-                return existing_data
-            else:
-                # Fallback: if Gemini/Groq failed, use OpenAI for everything
-                print("[Info] Primary providers failed, using OpenAI for full script generation...")
-                completion = openai_client.chat.completions.create(
-                    model="gpt-4o-mini",
-                    messages=[{"role": "user", "content": prompt}],
-                    temperature=0.7,
-                    max_tokens=max_tokens_val
-                )
-                text_result = completion.choices[0].message.content.strip()
-                return parse_json_safely(text_result)
-        except Exception as e:
-            print(f"[Note] OpenAI polish/fallback failed ({e})")
-            if text_result: return parse_json_safely(text_result)
-
     if not text_result:
-        raise RuntimeError("All LLM providers (Gemini, Groq, OpenAI) reached quota limits or failed.")
-
-    return parse_json_safely(text_result)
-
-    if not text_result:
-        raise RuntimeError("All LLM providers (Gemini, Groq, Ollama, OpenAI) reached quota limits or failed.")
+        raise RuntimeError("All LLM providers (OpenAI, Groq, Gemini) reached quota limits or failed.")
 
     return parse_json_safely(text_result)
 
@@ -364,27 +345,26 @@ def generate_fresh_topic(category_prompt: str, language: str = "English") -> str
 
     topic_text = None
 
-    # 1. Try Gemini first as primary provider
-    if not topic_text and GEMINI_API_KEY:
-        model_names = [
-            "gemini-2.5-flash",
-            "gemini-2.5-pro",
-            "gemini-flash-latest",
-            "gemini-pro-latest",
-            "gemini-3.5-flash",
-            "gemini-3.8-flash"
-        ]
-        for m_name in model_names:
+    # 1. Try OpenAI (ChatGPT) first as primary provider for topic generation
+    if not topic_text and openai_client:
+        openai_models = ["gpt-4o", "gpt-4o-mini"]
+        for o_model in openai_models:
             try:
-                model = genai.GenerativeModel(m_name)
-                response = model.generate_content(prompt)
-                if response and response.text:
-                    topic_text = response.text.strip()
+                print(f"[Info] Generating fresh topic using OpenAI ({o_model})...")
+                completion = openai_client.chat.completions.create(
+                    model=o_model,
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.85,
+                    max_tokens=100
+                )
+                topic_text = completion.choices[0].message.content.strip()
+                if topic_text:
+                    print(f"[Success] Generated topic via OpenAI ({o_model}).")
                     break
             except Exception:
                 continue
 
-    # 2. Try Groq as first fallback
+    # 2. Try Groq as secondary provider / fallback
     if not topic_text and groq_client:
         groq_models = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
         import time
@@ -392,6 +372,7 @@ def generate_fresh_topic(category_prompt: str, language: str = "English") -> str
             success = False
             for attempt in range(2):
                 try:
+                    print(f"[Info] Generating fresh topic using Groq ({g_model})...")
                     completion = groq_client.chat.completions.create(
                         model=g_model,
                         messages=[{"role": "user", "content": prompt}],
@@ -404,9 +385,32 @@ def generate_fresh_topic(category_prompt: str, language: str = "English") -> str
                 except Exception:
                     time.sleep(2)
             if success and topic_text:
+                print(f"[Success] Generated topic via Groq ({g_model}).")
                 break
 
-    # 3. Try Local Ollama as second fallback
+    # 3. Try Gemini as final fallback
+    if not topic_text and GEMINI_API_KEY:
+        model_names = [
+            "gemini-2.5-flash",
+            "gemini-2.5-pro",
+            "gemini-flash-latest",
+            "gemini-pro-latest",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash"
+        ]
+        for m_name in model_names:
+            try:
+                print(f"[Info] Generating fresh topic using Gemini ({m_name})...")
+                model = genai.GenerativeModel(m_name)
+                response = model.generate_content(prompt)
+                if response and response.text:
+                    topic_text = response.text.strip()
+                    print(f"[Success] Generated topic via Gemini ({m_name}).")
+                    break
+            except Exception:
+                continue
+
+    # 4. Try Local Ollama as final fallback
     if not topic_text and ollama_client:
         try:
             completion = ollama_client.chat.completions.create(

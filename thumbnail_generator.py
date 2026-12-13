@@ -147,28 +147,33 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
     bg_local_path = os.path.abspath(os.path.join(READY_TO_REVIEW_DIR, "temp_bg.jpg"))
     downloaded_bg = False
 
-    # Try OpenAI DALL-E 3 first for ultra-realistic cinematic AI background if client is available
+    # Try OpenAI gpt-image-2 / DALL-E first for ultra-realistic cinematic AI background if client is available
     if openai_thumbnail_client:
         try:
-            print(f"🎨 Generating cinematic thumbnail background using OpenAI DALL-E 3 for: '{ai_subject}'...")
+            print(f"🎨 Generating cinematic thumbnail background using OpenAI (gpt-image-2) for: '{ai_subject}'...")
             dalle_prompt = f"An ultra-realistic cinematic documentary photography background about {ai_subject}. Professional National Geographic-style visual quality, dramatic but realistic lighting, high contrast, clear subject separation. Extremely detailed, 8k resolution, professional photography style, no text, no letters, no logos, unique composition."
             response = openai_thumbnail_client.images.generate(
-                model="dall-e-3",
+                model="gpt-image-2",
                 prompt=dalle_prompt,
                 size="1024x1024",
-                quality="hd",
                 n=1
             )
-            image_url = response.data[0].url
-            if image_url:
-                img_dl = requests.get(image_url, timeout=20)
+            image_data = None
+            if hasattr(response.data[0], 'b64_json') and response.data[0].b64_json:
+                import base64
+                image_data = base64.b64decode(response.data[0].b64_json)
+            elif hasattr(response.data[0], 'url') and response.data[0].url:
+                img_dl = requests.get(response.data[0].url, timeout=20)
                 if img_dl.status_code == 200:
-                    with open(bg_local_path, "wb") as f:
-                        f.write(img_dl.content)
-                    downloaded_bg = True
-                    print(f"   -> [OpenAI DALL-E 3 Background Success]")
+                    image_data = img_dl.content
+
+            if image_data:
+                with open(bg_local_path, "wb") as f:
+                    f.write(image_data)
+                downloaded_bg = True
+                print(f"   -> [OpenAI AI Background Success]")
         except Exception as dalle_err:
-            print(f"[Warning] DALL-E 3 background generation failed, falling back to Pexels/Pollinations: {dalle_err}")
+            print(f"[Warning] OpenAI image generation failed, falling back to Pexels/Pollinations: {dalle_err}")
 
     # Try Pexels Photos API next if DALL-E didn't run
     if not downloaded_bg and PEXELS_API_KEY and PEXELS_API_KEY != "your_pexels_api_key_here":
