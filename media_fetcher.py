@@ -2,7 +2,13 @@ import os
 import requests
 import random
 import urllib.parse
-from config import PEXELS_API_KEY, ASSETS_DIR
+from config import PEXELS_API_KEY, ASSETS_DIR, OPENAI_API_KEY
+
+try:
+    from openai import OpenAI
+    openai_media_client = OpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else None
+except ImportError:
+    openai_media_client = None
 
 def fetch_wikimedia_image(query: str) -> str:
     """Fetches a real historical/geographic photograph from Wikipedia or Wikimedia Commons API."""
@@ -242,7 +248,30 @@ def fetch_stock_video(query: str, orientation: str = "portrait", output_filename
             print(f"   -> [Real Photo Success] Converted authentic real photograph to dynamic video clip with Ken Burns.")
             return res_path
 
-    # 3. Tier 3: Smart AI Cinematic B-Roll (Pollinations.ai)
+    # 3. Tier 3: Smart AI Cinematic B-Roll (OpenAI gpt-image-2 / Pollinations.ai)
+    if openai_media_client:
+        try:
+            print(f"   -> [OpenAI AI B-Roll] Generating cinematic visual for: '{query}' using OpenAI (gpt-image-2)...")
+            ai_prompt = f"An ultra-realistic cinematic documentary B-roll photography about {query}. Professional National Geographic-style visual quality, dramatic but realistic lighting, high contrast, clear subject separation. Extremely detailed, 8k resolution, professional photography style, no text, no letters, no logos, unique composition."
+            response = openai_media_client.images.generate(
+                model="gpt-image-2",
+                prompt=ai_prompt,
+                size="1024x1024",
+                n=1
+            )
+            image_data = None
+            if hasattr(response.data[0], 'b64_json') and response.data[0].b64_json:
+                import base64
+                image_data = base64.b64decode(response.data[0].b64_json)
+            
+            if image_data:
+                res_path = image_to_video_clip(image_data, output_path, orientation)
+                if res_path:
+                    print(f"   -> [OpenAI AI B-Roll Success] Generated dynamic video clip via OpenAI.")
+                    return res_path
+        except Exception as oai_err:
+            print(f"[Note] OpenAI AI B-Roll failed, falling back to Pollinations: {oai_err}")
+
     print(f"   -> [AI Cinematic B-Roll] Generating 8K vibrant cinematic visual for: '{query}' via Pollinations.ai...")
     try:
         ai_prompt = f"{query}, masterpiece, ultra detailed, hyperrealistic 8k resolution, Unreal Engine 5 render, extremely vibrant rich colors, cinematic HDR lighting, golden hour glow, highly saturated, visually stunning photorealistic cinematic film still"
