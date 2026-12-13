@@ -127,7 +127,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         }}
         """
     else:
-        duration_desc = "comprehensive 5 to 8 minute high-retention World Geography documentary script (~900-1200 words across exactly 60 scenes to ensure visuals change every 5 seconds for maximum cinematic engagement)"
+        duration_desc = "comprehensive 5 to 6 minute high-retention World Geography documentary script (~750-900 words across exactly 50 scenes to ensure visuals change every 6 seconds for maximum cinematic engagement)"
         
         # Add niche mandates for channels
         niche_mandate = """
@@ -138,17 +138,17 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         """
 
         structure_desc = """
-        Requirements & Strict Structural Timings (Total ~60 scenes, visuals changing every 5s):
-        1. 0–5 SECONDS (Scene 1): Powerful curiosity hook - Start directly with a hard-hitting, mind-bending statement.
-        2. 5–20 SECONDS (Scenes 2-4): Mystery / Interesting Question - Introduce the core mystery or a question that hooks the viewer.
-        3. 20–60 SECONDS (Scenes 5-12): Location & Background - Explain the geographical location and historical context.
-        4. MAIN SECTION (Scenes 13-50): Deep Storytelling & Facts - Explain the topic through immersive storytelling, surprising facts, scientific anomalies, and geographical comparisons.
+        Requirements & Strict Structural Timings (Total ~50 scenes, visuals changing every 6s):
+        1. 0–6 SECONDS (Scene 1): Powerful curiosity hook - Start directly with a hard-hitting, mind-bending statement.
+        2. 6–24 SECONDS (Scenes 2-4): Mystery / Interesting Question - Introduce the core mystery or a question that hooks the viewer.
+        3. 24–60 SECONDS (Scenes 5-10): Location & Background - Explain the geographical location and historical context.
+        4. MAIN SECTION (Scenes 11-40): Deep Storytelling & Facts - Explain the topic through immersive storytelling, surprising facts, scientific anomalies, and geographical comparisons.
         5. THROUGHOUT: Sprinkle interesting questions and curiosity-loop hooks.
-        6. ENDING (Scenes 51-60): Memorable Conclusion & Natural CTA - Resolution of the topic followed by a professional documentary-style subscribe request.
-        7. PACING: Exactly 60 scenes total. Each scene narration MUST be ~20 words to strictly hit the 5-second visual change mark.
+        6. ENDING (Scenes 41-50): Memorable Conclusion & Natural CTA - Resolution of the topic followed by a professional documentary-style subscribe request.
+        7. PACING: Exactly 50 scenes total. Each scene narration MUST be ~15-18 words to strictly hit the 6-second visual change mark.
         8. VISUAL KEYWORDS: Detailed cinematic prompts (e.g., "aerial drone shot of Himalayas sunset", "4k photorealistic ancient stone texture").
         """
-        json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i} (~20 words)...", "visual_keyword": "keyword{i}"}}' for i in range(1, 61)])
+        json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i} (~15 words)...", "visual_keyword": "keyword{i}"}}' for i in range(1, 51)])
 
         prompt = f"""
         STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
@@ -212,38 +212,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     pass
             raise e
 
-    # 1. Try Gemini first as primary provider for the SCRIPT content
-    if not text_result and GEMINI_API_KEY:
-        model_names = [
-            "gemini-1.5-flash",
-            "gemini-1.5-pro"
-        ]
-        response = None
-        import time
-        
-        for m_name in model_names:
-            success_gemini = False
-            for attempt in range(2):
-                try:
-                    model = genai.GenerativeModel(m_name)
-                    response = model.generate_content(
-                        prompt,
-                        generation_config=genai.types.GenerationConfig(max_output_tokens=max_tokens_val)
-                    )
-                    if response and response.text:
-                        print(f"[Success] Used Gemini model: {m_name}")
-                        success_gemini = True
-                        break
-                except Exception as e:
-                    print(f"[Note] Model '{m_name}' attempt {attempt+1} failed ({e})")
-                    time.sleep(3)
-            if success_gemini:
-                break
-                
-        if response and response.text:
-            text_result = response.text.strip()
-
-    # 2. Try Groq models as first fallback
+    # 1. Try Groq models first as primary provider for script generation
     if not text_result and groq_client:
         groq_models = [
             "qwen/qwen3.8-27b",
@@ -273,12 +242,44 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     print(f"[Note] Groq model '{g_model}' attempt {attempt+1} failed ({e})")
                     time.sleep(3)
             if success_groq:
+                break
+
+    # 2. Try Gemini as fallback if Groq didn't produce a result
+    if not text_result and GEMINI_API_KEY:
+        model_names = [
+            "gemini-2.5-flash",
+            "gemini-2.5-pro",
+            "gemini-flash-latest",
+            "gemini-pro-latest",
+            "gemini-3.5-flash",
+            "gemini-3.8-flash",
+            "gemini-1.5-flash",
+            "gemini-1.5-pro"
+        ]
+        response = None
+        import time
+        
+        for m_name in model_names:
+            success_gemini = False
+            for attempt in range(2):
                 try:
-                    text_result = text_result
-                    break # Success
-                except Exception:
-                    text_result = None
-                    continue
+                    model = genai.GenerativeModel(m_name)
+                    response = model.generate_content(
+                        prompt,
+                        generation_config=genai.types.GenerationConfig(max_output_tokens=max_tokens_val)
+                    )
+                    if response and response.text:
+                        print(f"[Success] Used Gemini model: {m_name}")
+                        success_gemini = True
+                        break
+                except Exception as e:
+                    print(f"[Note] Model '{m_name}' attempt {attempt+1} failed ({e})")
+                    time.sleep(3)
+            if success_gemini:
+                break
+                
+        if response and response.text:
+            text_result = response.text.strip()
 
     # 3. Use OpenAI (ChatGPT) strictly for Title & Description optimization or as a script fallback
     if openai_client:

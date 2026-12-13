@@ -302,15 +302,12 @@ def normalize_video_file(input_path, target_w, target_h):
         scale_filter = f"scale={target_w}:{target_h}:force_original_aspect_ratio=increase,crop={target_w}:{target_h}:(iw-{target_w})/2:(ih-{target_h})/2,format=yuv420p"
         cmd = [
             ffmpeg_exe, "-y", "-i", input_path,
-            "-sws_themes", "lanczos" if False else "",
             "-vf", scale_filter,
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-c:a", "aac", "-b:a", "128k",
             "-fps_mode", "cfr", "-r", "24",
             temp_out
         ]
-        # Clean up empty args
-        cmd = [arg for arg in cmd if arg != ""]
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
         if os.path.exists(temp_out):
             os.replace(temp_out, input_path)
