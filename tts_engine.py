@@ -160,48 +160,69 @@ async def generate_voiceover_scenes_edge(scenes: list, output_audio_path: str, l
     else:
         rate_str = "+3%"
     
-    full_text = " ".join([scene.get("text", "").strip() for scene in scenes if scene.get("text", "").strip()])
-    if not full_text:
-        full_text = "Welcome to the video."
-        
-    max_retries = 3
-    success = False
-    for attempt in range(1, max_retries + 1):
-        try:
-            communicate = edge_tts.Communicate(full_text, voice, rate=rate_str)
-            await communicate.save(output_audio_path)
-            success = True
-            break
-        except Exception as e:
-            print(f"[Warning] edge-tts scenes attempt {attempt} failed ({e}). Retrying...")
-            if attempt < max_retries:
-                await asyncio.sleep(2 * attempt)
-                
-    if not success:
-        raise RuntimeError("All edge-tts attempts failed for scenes generation")
-        
-    total_chars = sum(len(scene.get("text", "")) for scene in scenes)
-    if total_chars == 0:
-        total_chars = 1
-        
-    audio = AudioFileClip(output_audio_path)
-    total_duration = audio.duration
-    audio.close()
-    
+    temp_files = []
+    audio_clips = []
     current_time = 0.0
-    for idx, scene in enumerate(scenes):
-        text = scene.get("text", "")
-        if idx == len(scenes) - 1:
-            dur = max(1.0, total_duration - current_time)
-        else:
-            fraction = len(text) / total_chars if total_chars > 0 else (1.0 / len(scenes))
-            dur = max(1.0, total_duration * fraction)
+
+    try:
+        for idx, scene in enumerate(scenes):
+            text = scene.get("text", "").strip()
+            if not text:
+                text = "."
             
-        scene["start_time"] = current_time
-        scene["end_time"] = current_time + dur
-        scene["duration"] = dur
-        current_time = scene["end_time"]
-        
+            temp_clip_path = f"{output_audio_path}_scene_{idx}.mp3"
+            temp_files.append(temp_clip_path)
+
+            success = False
+            for attempt in range(1, 4):
+                try:
+                    communicate = edge_tts.Communicate(text, voice, rate=rate_str)
+                    await communicate.save(temp_clip_path)
+                    if os.path.exists(temp_clip_path) and os.path.getsize(temp_clip_path) > 100:
+                        success = True
+                        break
+                except Exception as e:
+                    if attempt < 3:
+                        await asyncio.sleep(1)
+
+            if not success:
+                # Fallback to gTTS for this scene if edge-tts fails
+                from gTTS import gTTS
+                lang_code = language[:2].lower()
+                if lang_code not in ["en", "te", "hi"]:
+                    lang_code = "en"
+                gTTS(text=text, lang=lang_code, slow=False).save(temp_clip_path)
+
+            clip = AudioFileClip(temp_clip_path)
+            dur = clip.duration
+            clip.close()
+
+            scene["start_time"] = current_time
+            scene["end_time"] = current_time + dur
+            scene["duration"] = dur
+            current_time = scene["end_time"]
+
+            audio_clips.append(AudioFileClip(temp_clip_path))
+
+        # Concatenate all audio clips into final output
+        final_audio = concatenate_audioclips(audio_clips)
+        final_audio.write_audiofile(output_audio_path, logger=None)
+        final_audio.close()
+
+        for c in audio_clips:
+            try:
+                c.close()
+            except Exception:
+                pass
+
+    finally:
+        for tf in temp_files:
+            if os.path.exists(tf):
+                try:
+                    os.remove(tf)
+                except Exception:
+                    pass
+
     return output_audio_path
 
 def generate_voiceover_scenes_openai(scenes: list, output_audio_path: str):
