@@ -212,12 +212,15 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     pass
             raise e
 
-    # 1. Try OpenAI (ChatGPT) first as primary provider for script generation
-    if not text_result and openai_client:
+    import time
+
+    def run_openai():
+        nonlocal text_result
+        if text_result or not openai_client:
+            return
         openai_models = ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"]
-        import time
         for o_model in openai_models:
-            success_openai = False
+            success = False
             for attempt in range(2):
                 try:
                     print(f"[Info] Generating script using OpenAI ({o_model}) [attempt {attempt+1}]...")
@@ -233,24 +236,25 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     )
                     text_result = completion.choices[0].message.content.strip()
                     print(f"[Success] Generated script via OpenAI ({o_model}).")
-                    success_openai = True
+                    success = True
                     break
                 except Exception as e:
                     print(f"[Note] OpenAI model '{o_model}' attempt {attempt+1} failed ({e})")
                     time.sleep(3)
-            if success_openai:
+            if success:
                 break
 
-    # 2. Try Groq models as secondary fallback for script generation
-    if not text_result and groq_client:
+    def run_groq():
+        nonlocal text_result
+        if text_result or not groq_client:
+            return
         groq_models = [
             "qwen/qwen3.8-27b",
             "openai/gpt-oss-120b",
             "openai/gpt-oss-20b"
         ]
-        import time
         for g_model in groq_models:
-            success_groq = False
+            success = False
             for attempt in range(2):
                 try:
                     print(f"[Info] Generating script using Groq ({g_model}) [attempt {attempt+1}]...")
@@ -265,16 +269,18 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     )
                     text_result = completion.choices[0].message.content.strip()
                     print(f"[Success] Generated script via Groq ({g_model}).")
-                    success_groq = True
+                    success = True
                     break
                 except Exception as e:
                     print(f"[Note] Groq model '{g_model}' attempt {attempt+1} failed ({e})")
                     time.sleep(3)
-            if success_groq:
+            if success:
                 break
 
-    # 3. Try Gemini as final fallback if OpenAI/Groq didn't produce a result
-    if not text_result and GEMINI_API_KEY:
+    def run_gemini():
+        nonlocal text_result
+        if text_result or not GEMINI_API_KEY:
+            return
         model_names = [
             "gemini-2.5-flash",
             "gemini-2.5-pro",
@@ -286,10 +292,8 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
             "gemini-1.5-pro"
         ]
         response = None
-        import time
-        
         for m_name in model_names:
-            success_gemini = False
+            success = False
             for attempt in range(2):
                 try:
                     model = genai.GenerativeModel(m_name)
@@ -299,16 +303,26 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                     )
                     if response and response.text:
                         print(f"[Success] Used Gemini model: {m_name}")
-                        success_gemini = True
+                        success = True
                         break
                 except Exception as e:
                     print(f"[Note] Model '{m_name}' attempt {attempt+1} failed ({e})")
                     time.sleep(3)
-            if success_gemini:
+            if success:
                 break
-                
         if response and response.text:
             text_result = response.text.strip()
+
+    if language.lower() == "hindi":
+        # Hindi priority: Groq -> Gemini -> OpenAI
+        run_groq()
+        run_gemini()
+        run_openai()
+    else:
+        # Telugu / Default priority: OpenAI -> Groq -> Gemini
+        run_openai()
+        run_groq()
+        run_gemini()
 
     if not text_result:
         raise RuntimeError("All LLM providers (OpenAI, Groq, Gemini) reached quota limits or failed.")
@@ -345,10 +359,11 @@ def generate_fresh_topic(category_prompt: str, language: str = "English") -> str
 
     topic_text = None
 
-    # 1. Try OpenAI (ChatGPT) first as primary provider for topic generation
-    if not topic_text and openai_client:
-        openai_models = ["gpt-4o", "gpt-4o-mini"]
-        for o_model in openai_models:
+    def topic_openai():
+        nonlocal topic_text
+        if topic_text or not openai_client:
+            return
+        for o_model in ["gpt-4o", "gpt-4o-mini"]:
             try:
                 print(f"[Info] Generating fresh topic using OpenAI ({o_model})...")
                 completion = openai_client.chat.completions.create(
@@ -364,11 +379,11 @@ def generate_fresh_topic(category_prompt: str, language: str = "English") -> str
             except Exception:
                 continue
 
-    # 2. Try Groq as secondary provider / fallback
-    if not topic_text and groq_client:
-        groq_models = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
-        import time
-        for g_model in groq_models:
+    def topic_groq():
+        nonlocal topic_text
+        if topic_text or not groq_client:
+            return
+        for g_model in ["qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]:
             success = False
             for attempt in range(2):
                 try:
@@ -388,17 +403,11 @@ def generate_fresh_topic(category_prompt: str, language: str = "English") -> str
                 print(f"[Success] Generated topic via Groq ({g_model}).")
                 break
 
-    # 3. Try Gemini as final fallback
-    if not topic_text and GEMINI_API_KEY:
-        model_names = [
-            "gemini-2.5-flash",
-            "gemini-2.5-pro",
-            "gemini-flash-latest",
-            "gemini-pro-latest",
-            "gemini-3.5-flash",
-            "gemini-3.8-flash"
-        ]
-        for m_name in model_names:
+    def topic_gemini():
+        nonlocal topic_text
+        if topic_text or not GEMINI_API_KEY:
+            return
+        for m_name in ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-flash-latest", "gemini-pro-latest", "gemini-3.5-flash", "gemini-3.8-flash"]:
             try:
                 print(f"[Info] Generating fresh topic using Gemini ({m_name})...")
                 model = genai.GenerativeModel(m_name)
@@ -409,6 +418,15 @@ def generate_fresh_topic(category_prompt: str, language: str = "English") -> str
                     break
             except Exception:
                 continue
+
+    if language.lower() == "hindi":
+        topic_groq()
+        topic_gemini()
+        topic_openai()
+    else:
+        topic_openai()
+        topic_groq()
+        topic_gemini()
 
     # 4. Try Local Ollama as final fallback
     if not topic_text and ollama_client:
