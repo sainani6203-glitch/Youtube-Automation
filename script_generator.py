@@ -127,7 +127,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         }}
         """
     else:
-        duration_desc = "comprehensive 5 to 6 minute high-retention World Geography documentary script (~750-900 words across exactly 50 scenes to ensure visuals change every 6 seconds for maximum cinematic engagement)"
+        duration_desc = "comprehensive 5 to 6 minute high-retention World Geography documentary script (~1100-1250 words across exactly 50 scenes for maximum cinematic engagement)"
         
         # Add niche mandates for channels
         niche_mandate = """
@@ -138,17 +138,17 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         """
 
         structure_desc = """
-        Requirements & Strict Structural Timings (Total ~50 scenes, visuals changing every 6s):
+        Requirements & Strict Structural Timings (Total 50 scenes exactly):
         1. 0–6 SECONDS (Scene 1): Powerful curiosity hook - Start directly with a hard-hitting, mind-bending statement.
         2. 6–24 SECONDS (Scenes 2-4): Mystery / Interesting Question - Introduce the core mystery or a question that hooks the viewer.
         3. 24–60 SECONDS (Scenes 5-10): Location & Background - Explain the geographical location and historical context.
         4. MAIN SECTION (Scenes 11-40): Deep Storytelling & Facts - Explain the topic through immersive storytelling, surprising facts, scientific anomalies, and geographical comparisons.
         5. THROUGHOUT: Sprinkle interesting questions and curiosity-loop hooks.
         6. ENDING (Scenes 41-50): Memorable Conclusion & Natural CTA - Resolution of the topic followed by a professional documentary-style subscribe request.
-        7. PACING: Exactly 50 scenes total. Each scene narration MUST be ~15-18 words to strictly hit the 6-second visual change mark.
+        7. PACING: Exactly 50 scenes total. Each scene narration MUST be richer and longer (~22-25 words) to ensure total duration is robustly 5 to 6 minutes.
         8. VISUAL KEYWORDS: Detailed cinematic prompts (e.g., "aerial drone shot of Himalayas sunset", "4k photorealistic ancient stone texture").
         """
-        json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i} (~15 words)...", "visual_keyword": "keyword{i}"}}' for i in range(1, 51)])
+        json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i} (~22 words)...", "visual_keyword": "keyword{i}"}}' for i in range(1, 51)])
 
         prompt = f"""
         STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
