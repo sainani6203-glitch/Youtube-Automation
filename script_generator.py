@@ -105,8 +105,8 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         Requirements (5 Viral Execution Steps):
         1. ZERO-SECOND HOOK: Start directly with an arresting, hard-hitting statement or shocking reality about the topic. NO slow intros, NO "hey guys", NO command words like "agu/apu". Jump straight into the mystery.
         2. DIRECT HARD-HITTING FACTS: Instead of listing multiple random points, explain ONE single deep core truth/proof powerfully and dynamically.
-        3. FAST PACING & LENGTH: Keep total length STRICTLY around 80-100 words (approx 40-45 seconds when spoken, ensuring total duration never exceeds 50 seconds) with punchy, fast-moving sentences.
-        4. 8-12 VISUAL SCENES & KEYWORDS: Break the script into 8 to 12 short scenes. For each scene, provide a distinct, high-impact visual search term IN ENGLISH (e.g., "ancient stone carving closeup dramatic lighting", "dark mysterious laboratory macro shot") for Pexels stock footage.
+        3. FAST PACING & LENGTH: Keep total length STRICTLY around 110-130 words (approx 50-55 seconds when spoken, ensuring total duration is robustly close to 55 seconds while never exceeding 58 seconds) with punchy, fast-moving sentences.
+        4. 10-12 VISUAL SCENES & KEYWORDS: Break the script into 10 to 12 dynamic scenes. For each scene, provide a distinct, high-impact visual search term IN ENGLISH (e.g., "ancient stone carving closeup dramatic lighting", "dark mysterious laboratory macro shot") for Pexels stock footage.
         {mid_cta_instruction}
         {cta_instruction}
         
@@ -122,7 +122,9 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
                 {{"text": "Sentence 5...", "visual_keyword": "keyword5"}},
                 {{"text": "Sentence 6...", "visual_keyword": "keyword6"}},
                 {{"text": "Sentence 7...", "visual_keyword": "keyword7"}},
-                {{"text": "Sentence 8...", "visual_keyword": "keyword8"}}
+                {{"text": "Sentence 8...", "visual_keyword": "keyword8"}},
+                {{"text": "Sentence 9...", "visual_keyword": "keyword9"}},
+                {{"text": "Sentence 10...", "visual_keyword": "keyword10"}}
             ]
         }}
         """
