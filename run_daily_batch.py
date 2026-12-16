@@ -100,6 +100,11 @@ def run_daily_batch():
                 print(f"[Error] Short {i}/{total_shorts} failed for {language}: {e}")
                 continue
 
+        # Force Python garbage collection to free memory immediately after language batch completes
+        import gc
+        gc.collect()
+        print(f"🧹 Garbage collection completed for language batch: {language}")
+
     print("==================================================")
     print("✅ OmniDaily Multi-Language Daily Batch Completed!")
     print("==================================================")
