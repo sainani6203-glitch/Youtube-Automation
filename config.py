@@ -23,22 +23,22 @@ for d in [OUTPUT_DIR, READY_TO_REVIEW_DIR, ASSETS_DIR]:
 # Topic Rotation Schedule (Language-Specific Niches)
 TOPIC_SCHEDULE = {
     "Telugu": {
-        0: "World Geography & Secret Earth Wonders",       # Monday
-        1: "World Geography & Secret Earth Wonders",       # Tuesday
-        2: "World Geography & Secret Earth Wonders",       # Wednesday
-        3: "World Geography & Secret Earth Wonders",       # Thursday
-        4: "World Geography & Secret Earth Wonders",       # Friday
-        5: "World Geography & Secret Earth Wonders",       # Saturday
-        6: "World Geography & Secret Earth Wonders",       # Sunday
+        0: "Physical Geography",              # Monday
+        1: "World Geography",                 # Tuesday
+        2: "Ocean Geography",                 # Wednesday
+        3: "Climate & Environment",           # Thursday
+        4: "Historical Geography",            # Friday
+        5: "Earth & Space",                   # Saturday
+        6: "Physical / Ocean Geography",      # Sunday
     },
     "Hindi": {
-        0: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Monday
-        1: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Tuesday
-        2: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Wednesday
-        3: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Thursday
-        4: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Friday
-        5: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Saturday
-        6: "Ancient Indian Mysteries, Vedic Science & Lost Civilizations",       # Sunday
+        0: "Ancient Civilizations & Lost Cities",         # Monday
+        1: "Ancient Temples & Architecture",              # Tuesday
+        2: "Archaeological Discoveries",                  # Wednesday
+        3: "Ancient Science & Technology",                # Thursday
+        4: "Scriptures, Legends & Mysteries",             # Friday
+        5: "Forgotten Kings & Historical Mysteries",      # Saturday
+        6: "Ancient Indian Mysteries & Best-Performing Topic", # Sunday
     }
 }
 
@@ -51,13 +51,21 @@ def get_category_theme(language: str, weekday: int) -> str:
 # YouTube Playlist IDs (Language-specific)
 CATEGORY_PLAYLISTS = {
     "Telugu": {
-        "Dark Psychology & Human Behavior": "PLcK6it6l0tfc",
-        "World Geography & Secret Earth Wonders": "PLLuMRvtViNgY",
-        "Incredible Science & Space Secrets": "PLY8JQleszkVY",
+        "Physical Geography": "PLLuMRvtViNgY",
+        "World Geography": "PLLuMRvtViNgY",
+        "Ocean Geography": "PLLuMRvtViNgY",
+        "Climate & Environment": "PLLuMRvtViNgY",
+        "Historical Geography": "PLLuMRvtViNgY",
+        "Earth & Space": "PLY8JQleszkVY",
+        "Physical / Ocean Geography": "PLLuMRvtViNgY",
     },
     "Hindi": {
-        "Dark Psychology & Human Behavior": "PLfY0YU89XSQo",
-        "World Geography & Secret Earth Wonders": "PLFekJAi51I5k",
-        "Incredible Science & Space Secrets": "PLBrjl2htcYYA",
+        "Ancient Civilizations & Lost Cities": "PLFekJAi51I5k",
+        "Ancient Temples & Architecture": "PLFekJAi51I5k",
+        "Archaeological Discoveries": "PLFekJAi51I5k",
+        "Ancient Science & Technology": "PLFekJAi51I5k",
+        "Scriptures, Legends & Mysteries": "PLFekJAi51I5k",
+        "Forgotten Kings & Historical Mysteries": "PLFekJAi51I5k",
+        "Ancient Indian Mysteries & Best-Performing Topic": "PLFekJAi51I5k",
     }
 }

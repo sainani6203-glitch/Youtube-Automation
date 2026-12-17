@@ -63,12 +63,31 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         niche_mandate = ""
         if script_lang_name.lower() == "hindi":
             niche_mandate = """
-        HINDI CHANNEL NICHE MANDATE (ANCIENT INDIAN MYSTERIES): For the Hindi channel, you MUST prioritize and focus deeply on Ancient Indian secrets, Vedic science, lost civilizations like Dwarka, the architectural marvels of ancient Indian temples (e.g., Kailasa Temple), and forgotten Indian legends. 
-        Connect these ancient wonders to scientific anomalies or spiritual depth that is yet to be fully understood by modern science. Use a tone of "Proud Indian Heritage" mixed with "Investigation of Unknown".
+        HINDI ANCIENT INDIA MYSTERIES NARRATIVE MANDATE (10-POINT RULES):
+        1. Language & Writing Style: Use natural, fluent and easy-to-understand Hindi in Devanagari script. Use simple conversational Hindi. Avoid unnecessary English words, Hinglish, and overly difficult Sanskrit-based Hindi. Maintain natural sentence structure and human-like expressions.
+        2. Documentary Narration Style: Follow a Netflix / National Geographic historical documentary storytelling style. Make every video cinematic, mysterious, informative and engaging. Avoid textbook explanations and ordinary AI-generated narration.
+        3. Opening Hook: Start with a powerful curiosity-driven question, surprising historical fact or mysterious discovery within the first 5-10 seconds. Never begin with greetings or lengthy introductions.
+        4. Mystery-Based Storytelling: Build suspense gradually, reveal historical information and discoveries step by step using ancient inscriptions, archaeological evidence, and historical records. Avoid fake suspense.
+        5. Historical Accuracy & Research: Prioritize verified historical and archaeological evidence. Never invent dates, events, or rulers. Clearly distinguish documented facts, historical theories, religious traditions, legends, and speculation. Never present an unproven mystery as an established historical fact.
+        6. Narration Flow: Use natural, human-like Hindi sentences with smooth transitions, short/medium-length sentences suitable for AI voiceover, and explain complex concepts simply.
+        7. Audience Retention: Introduce interesting facts and discoveries throughout the video without unnecessary repetition.
+        8. Ending Style: Finish with a memorable historical conclusion connecting to the central mystery, leaving viewers with an interesting question that encourages comments.
+        9. Voiceover Tone: Calm, confident, mysterious, deep, and engaging.
+        10. Final Quality Standard: Every video must feel like a professionally produced Hindi historical documentary that prioritizes storytelling, audience retention, and factual accuracy over sensationalism.
         """
         elif script_lang_name.lower() == "telugu":
             niche_mandate = """
-        TELUGU SHORT NARRATIVE MANDATE: Write in crisp, fast-paced, and gripping pure Telugu (తెలుగు లిపి). Use hard-hitting direct address (e.g., "మీకు తెలుసా?", "ఇది నమ్మడానికి అసాధ్యంగా అనిపించవచ్చు..."). Zero textbook tone; make it sound like an urgent mystery documentary teaser.
+        TELUGU DOCUMENTARY NARRATIVE MANDATE (10-POINT RULES):
+        1. Language: Use 100% natural, pure Telugu language in Telugu script. Avoid unnecessary English words, English mixing, and Hinglish. Use commonly understood Telugu words instead of difficult/outdated vocabulary. Scientific and geographical terms must be explained in simple Telugu.
+        2. Documentary Style: Follow a Netflix / National Geographic documentary storytelling style. Narration should feel cinematic, realistic, informative, and engaging. Never use a textbook, classroom lecture, or ordinary AI-generated explanation style.
+        3. Powerful Opening Hook: Start every video with an interesting question, surprising fact, or mysterious situation. Create curiosity within the first 5-10 seconds. Never begin with lengthy introductions or greetings.
+        4. Storytelling: Present geographical information like an interesting documentary story. Build curiosity step by step using suspense, unexpected facts, and interesting discoveries.
+        5. Explanation Quality: Explain every difficult geographical concept in simple Telugu with accurate facts, real-world examples, locations, and meaningful comparisons. Maintain logical flow.
+        6. Narration Flow: Use natural human-like Telugu sentences with smooth connection between scenes, dynamic pacing, and short/medium-length sentences suitable for AI voiceover. Avoid robotic expressions.
+        7. Audience Engagement: Maintain curiosity throughout the video, introduce interesting facts at regular intervals, and avoid revealing everything in the opening.
+        8. Ending: Finish with a memorable and informative conclusion connecting with the main topic, plus a natural audience engagement question when appropriate (no forced subscribe requests).
+        9. Factual Accuracy: Never invent geographical facts, statistics, or scientific explanations. Verify claims, distinguish facts from unconfirmed theories, and prioritize educational value over sensationalism.
+        10. Final Quality Rule: Every video must feel like a professionally narrated Telugu educational documentary that is natural, suspenseful, informative, and emotionally engaging without sacrificing factual accuracy.
         """
 
         cta_instruction = f"5. COMPLETE FACT CONCLUSION & CTA (FINAL SCENE): The final scene MUST first completely resolve and conclude the core fact with a striking punchline, followed immediately by this exact native curiosity-loop CTA: \"{cta_example}\""
@@ -132,11 +151,40 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         duration_desc = "comprehensive 5 to 6 minute high-retention World Geography documentary script (~1100-1250 words across exactly 50 scenes for maximum cinematic engagement)"
         
         # Add niche mandates for channels
-        niche_mandate = """
+        if language.lower() == "telugu":
+            niche_mandate = """
+        TELUGU DOCUMENTARY NARRATIVE MANDATE (10-POINT RULES):
+        1. Language: Use 100% natural, pure Telugu language in Telugu script. Avoid unnecessary English words, English mixing, and Hinglish. Use commonly understood Telugu words instead of difficult/outdated vocabulary. Scientific and geographical terms must be explained in simple Telugu.
+        2. Documentary Style: Follow a Netflix / National Geographic documentary storytelling style. Narration should feel cinematic, realistic, informative, and engaging. Never use a textbook, classroom lecture, or ordinary AI-generated explanation style.
+        3. Powerful Opening Hook: Start every video with an interesting question, surprising fact, or mysterious situation. Create curiosity within the first 5-10 seconds. Never begin with lengthy introductions or greetings.
+        4. Storytelling: Present geographical information like an interesting documentary story. Build curiosity step by step using suspense, unexpected facts, and interesting discoveries.
+        5. Explanation Quality: Explain every difficult geographical concept in simple Telugu with accurate facts, real-world examples, locations, and meaningful comparisons. Maintain logical flow.
+        6. Narration Flow: Use natural human-like Telugu sentences with smooth connection between scenes, dynamic pacing, and short/medium-length sentences suitable for AI voiceover. Avoid robotic expressions.
+        7. Audience Engagement: Maintain curiosity throughout the video, introduce interesting facts at regular intervals, and avoid revealing everything in the opening.
+        8. Ending: Finish with a memorable and informative conclusion connecting with the main topic, plus a natural audience engagement question when appropriate (no forced subscribe requests).
+        9. Factual Accuracy: Never invent geographical facts, statistics, or scientific explanations. Verify claims, distinguish facts from unconfirmed theories, and prioritize educational value over sensationalism.
+        10. Final Quality Rule: Every video must feel like a professionally narrated Telugu educational documentary that is natural, suspenseful, informative, and emotionally engaging without sacrificing factual accuracy.
+        """
+        elif language.lower() == "hindi":
+            niche_mandate = """
+        HINDI ANCIENT INDIA MYSTERIES NARRATIVE MANDATE (10-POINT RULES):
+        1. Language & Writing Style: Use natural, fluent and easy-to-understand Hindi in Devanagari script. Use simple conversational Hindi. Avoid unnecessary English words, Hinglish, and overly difficult Sanskrit-based Hindi. Maintain natural sentence structure and human-like expressions.
+        2. Documentary Narration Style: Follow a Netflix / National Geographic historical documentary storytelling style. Make every video cinematic, mysterious, informative and engaging. Avoid textbook explanations and ordinary AI-generated narration.
+        3. Opening Hook: Start with a powerful curiosity-driven question, surprising historical fact or mysterious discovery within the first 5-10 seconds. Never begin with greetings or lengthy introductions.
+        4. Mystery-Based Storytelling: Build suspense gradually, reveal historical information and discoveries step by step using ancient inscriptions, archaeological evidence, and historical records. Avoid fake suspense.
+        5. Historical Accuracy & Research: Prioritize verified historical and archaeological evidence. Never invent dates, events, or rulers. Clearly distinguish documented facts, historical theories, religious traditions, legends, and speculation. Never present an unproven mystery as an established historical fact.
+        6. Narration Flow: Use natural, human-like Hindi sentences with smooth transitions, short/medium-length sentences suitable for AI voiceover, and explain complex concepts simply.
+        7. Audience Retention: Introduce interesting facts and discoveries throughout the video without unnecessary repetition.
+        8. Ending Style: Finish with a memorable historical conclusion connecting to the central mystery, leaving viewers with an interesting question that encourages comments.
+        9. Voiceover Tone: Calm, confident, mysterious, deep, and engaging.
+        10. Final Quality Standard: Every video must feel like a professionally produced Hindi historical documentary that prioritizes storytelling, audience retention, and factual accuracy over sensationalism.
+        """
+        else:
+            niche_mandate = """
         WORLD GEOGRAPHY CHANNEL MANDATE: You are an expert YouTube content strategist and professional documentary scriptwriter for a World Geography channel.
-        - TONE: Professional National Geographic / Discovery Channel style. Simple, natural spoken Telugu.
+        - TONE: Professional National Geographic / Discovery Channel style. Simple, natural spoken target language.
         - FACT CHECK: Prioritize reliable, verified geographical facts, measurements, and scientific explanations. No invented facts.
-        - ENGAGEMENT: Use conversational Telugu, avoid textbook language, and maintain high tension/curiosity throughout.
+        - ENGAGEMENT: Maintain high tension/curiosity throughout.
         """
 
         structure_desc = """
