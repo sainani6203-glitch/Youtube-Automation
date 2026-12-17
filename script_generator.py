@@ -269,7 +269,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         nonlocal text_result
         if text_result or not openai_client:
             return
-        openai_models = ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"]
+        openai_models = ["gpt-4o-mini", "gpt-3.5-turbo"]
         for o_model in openai_models:
             success = False
             for attempt in range(2):

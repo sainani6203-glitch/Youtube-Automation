@@ -147,8 +147,9 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
     bg_local_path = os.path.abspath(os.path.join(READY_TO_REVIEW_DIR, "temp_bg.jpg"))
     downloaded_bg = False
 
-    # Try OpenAI gpt-image-2 / DALL-E first for ultra-realistic cinematic AI background if client is available
-    if openai_thumbnail_client:
+    # [Budget Optimization] Disabled DALL-E by default to save OpenAI credits.
+    # To re-enable, change 'if False' to 'if openai_thumbnail_client:'
+    if False:
         try:
             print(f"🎨 Generating cinematic thumbnail background using OpenAI (gpt-image-2) for: '{ai_subject}'...")
             dalle_prompt = f"An ultra-realistic cinematic documentary photography background about {ai_subject}. Professional National Geographic-style visual quality, dramatic but realistic lighting, high contrast, clear subject separation. Extremely detailed, 8k resolution, professional photography style, no text, no letters, no logos, unique composition."
