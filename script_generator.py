@@ -94,11 +94,11 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         
         {niche_mandate}
         
-        Create a viral, high-retention YouTube Short script as a teaser for the main topic: "{topic}".
+        Create a viral, high-retention YouTube Short script that clearly, directly, and thoroughly explains the core subject, facts, and mystery of the main topic: "{topic}".
         ZERO TEXTBOOK FACTS MANDATE: Do NOT include generic educational info. Only include bizarre anomalies, dark historical secrets, or science-defying mysteries that sound unbelievable.
-        BRAIN-BREAKING HOOK MANDATE: Start with a 2-second "Open Loop" hook that creates an immediate contradiction or shocking realization (e.g., "Scientists say this is impossible... yet it exists right here.").
+        CLEAR TOPIC EXPLANATION MANDATE: The script MUST directly and vividly explain what "{topic}" is, its core details, and why it is astonishing. From the first second to the 55th second, the viewer must clearly understand the exact topic and learn its fascinating facts without any random tangents or vague fluff.
+        BRAIN-BREAKING HOOK MANDATE: Start with a 2-second hook that immediately introduces the topic with an arresting statement or shocking reality about "{topic}".
         STRICT ANGLE SEPARATION & ANTI-REPETITION: This is part of a series. {angle_instruction} Ensure this script is 100% distinct from any other angle. No overlapping facts or sentences.
-        TEASER & CROSS-PROMOTION MANDATE: This Short is a teaser / companion piece for the long-form video about "{topic}". It MUST focus on ONE specific, highly intriguing sub-point or startling teaser fact directly from "{topic}" that hooks viewers and naturally drives them to watch the full long video for the complete story.
         
         CRITICAL MANDATE FOR MEANINGFUL TITLE: DO NOT copy any example title. Avoid vague clickbait. The title MUST be 100% meaningful, descriptive, and clearly state the exact core mystery or subject of the video. It MUST be strictly DUAL-LANGUAGE in this exact format: "[Regional {language} Title] | [English Title]". First write the title in authentic {language} script, followed by a pipe (|), and then the English title. For Hindi, use high-CTR curiosity triggers (e.g., रहस्य, हैरान, असंभव). Include "#shorts" at the end. Maximum 100 characters total.
         {language_instruction}
@@ -155,6 +155,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         prompt = f"""
         STORYTELLING & PACING MANDATE (THRILLER DOCUMENTARY STYLE): DO NOT write like a boring textbook or formal encyclopedia. Write like a master mystery documentary narrator (Netflix/NatGeo style) telling a gripping, dark, and mind-bending story directly to the viewer. Use conversational direct address, rhetorical questions, and intense narrative tension.
         PUNCTUATION & VOICE PACE MANDATE: Use short, punchy sentences with natural commas and periods (.) for a smooth, fluent, and continuous speech flow. Avoid excessive ellipses (...) or awkward word spacing that causes robotic AI pauses.
+        NATURAL PUNCTUATION & PAUSE MANDATE: Every sentence in every scene MUST include proper commas (,), full stops (.), and question marks (?) naturally in regional script. This ensures the voiceover engine takes natural breathing pauses and stops instead of rushing through like a non-stop train.
         
         {niche_mandate}
         
