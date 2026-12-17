@@ -147,7 +147,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         4. MAIN SECTION (Scenes 11-40): Deep Storytelling & Facts - Explain the topic through immersive storytelling, surprising facts, scientific anomalies, and geographical comparisons.
         5. THROUGHOUT: Sprinkle interesting questions and curiosity-loop hooks.
         6. ENDING (Scenes 41-50): Memorable Conclusion & Natural CTA - Resolution of the topic followed by a professional documentary-style subscribe request.
-        7. PACING: Exactly 50 scenes total. Each scene narration MUST be richer and longer (~22-25 words) to ensure total duration is robustly 5 to 6 minutes.
+        7. STRICT 5-6 MINUTE LENGTH MANDATE: Exactly 50 scenes total. Each scene narration MUST be rich and substantial (~22-25 words per scene text), bringing the total word count strictly to 1100-1250 words. This ensures the voiceover audio duration is strictly between 5 to 6 minutes (300-360 seconds). Shorter scripts or fewer than 50 scenes are strictly forbidden.
         8. VISUAL KEYWORDS: Detailed cinematic prompts (e.g., "aerial drone shot of Himalayas sunset", "4k photorealistic ancient stone texture").
         """
         json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i} (~22 words)...", "visual_keyword": "keyword{i}"}}' for i in range(1, 51)])
