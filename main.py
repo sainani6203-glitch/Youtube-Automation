@@ -152,17 +152,14 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                             publish_dt = now_utc.replace(hour=14, minute=0, second=0, microsecond=0)
                             print(f"⏰ Hindi Long Video scheduled for prime time: 7:30 PM IST (14:00 UTC)")
                         elif short_angle == "shocking_fact":
-                            publish_dt = now_utc.replace(hour=4, minute=0, second=0, microsecond=0)
-                            print(f"⏰ Hindi Short 1 (Shocking Fact) scheduled for: 9:30 AM IST (04:00 UTC)")
+                            publish_dt = now_utc.replace(hour=8, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Hindi Short 1 (Shocking Fact) scheduled for: 2:00 PM IST (08:30 UTC)")
                         elif short_angle == "hidden_truth":
-                            publish_dt = now_utc.replace(hour=7, minute=30, second=0, microsecond=0)
-                            print(f"⏰ Hindi Short 2 (Hidden Truth) scheduled for: 1:00 PM IST (07:30 UTC)")
-                        elif short_angle == "unsolved_mystery":
-                            publish_dt = now_utc.replace(hour=11, minute=0, second=0, microsecond=0)
-                            print(f"⏰ Hindi Short 3 (Unsolved Mystery) scheduled for: 4:30 PM IST (11:00 UTC)")
+                            publish_dt = now_utc.replace(hour=15, minute=0, second=0, microsecond=0)
+                            print(f"⏰ Hindi Short 2 (Hidden Truth) scheduled for: 8:30 PM IST (15:00 UTC)")
                         else:
                             publish_dt = now_utc.replace(hour=15, minute=0, second=0, microsecond=0)
-                            print(f"⏰ Hindi Short 4 (Bizarre Experiment) scheduled for: 8:30 PM IST (15:00 UTC)")
+                            print(f"⏰ Hindi Short scheduled for: 8:30 PM IST (15:00 UTC)")
                     else:
                         if video_type == "long":
                             publish_dt = now_utc.replace(hour=13, minute=30, second=0, microsecond=0)

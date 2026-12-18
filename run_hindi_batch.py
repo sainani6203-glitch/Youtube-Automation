@@ -50,35 +50,46 @@ def run_hindi_batch():
     except Exception as e:
         print(f"[Error] Long video failed for {language}: {e}")
 
-    # 2. Generate Hindi Shorts (4 angles)
-    short_angles = [
-        "shocking_fact",
-        "hidden_truth",
-        "unsolved_mystery",
-        "bizarre_experiment"
-    ]
+    # 2. Generate Hindi Shorts (2 distinct strategies as requested)
+    # Short 1: From Long Video topic with shocking_fact angle & link
+    print(f"\n--- Generating Short 1/2 [shocking_fact] (From Long Video) ({language}): {today_topic} ---\n")
+    try:
+        short1_res = run_pipeline(
+            video_type="short",
+            custom_topic=today_topic,
+            language=language,
+            linked_long_video_url=long_url,
+            short_angle="shocking_fact"
+        )
+        if not short1_res:
+            print(f"[Warning] Short 1 pipeline for {language} returned no result.")
+        else:
+            print(f"[Success] Short 1 published successfully ({language}).")
+    except Exception as e:
+        print(f"[Error] Short 1 failed for {language}: {e}")
 
-    total_shorts = len(short_angles)
-    for i, angle in enumerate(short_angles, 1):
-        print(f"\n--- Generating Short {i}/{total_shorts} [{angle}] ({language}): {today_topic} ---\n")
-        try:
-            short_res = run_pipeline(
-                video_type="short",
-                custom_topic=today_topic,
-                language=language,
-                linked_long_video_url=long_url,
-                short_angle=angle
-            )
-            if not short_res:
-                print(f"[Warning] Short {i} pipeline for {language} returned no result.")
-            else:
-                print(f"[Success] Short {i}/{total_shorts} published successfully ({language}).")
-        except Exception as e:
-            print(f"[Error] Short {i}/{total_shorts} failed for {language}: {e}")
-            continue
+    # Wait 30 seconds between shorts
+    time.sleep(30)
+
+    # Short 2: Separate Ancient India historical fact or mystery with hidden_truth angle
+    print(f"\n--- Generating Short 2/2 [hidden_truth] (Separate Ancient India Mystery) ({language}) ---\n")
+    try:
+        separate_topic = generate_fresh_topic("Ancient India lost history, mysterious archaeological sites and unexplainable historical secrets", language)
+        print(f"🎯 Generated Separate Topic for Short 2: {separate_topic}")
         
-        # Wait 30 seconds between shorts
-        time.sleep(30)
+        short2_res = run_pipeline(
+            video_type="short",
+            custom_topic=separate_topic,
+            language=language,
+            linked_long_video_url=long_url,
+            short_angle="hidden_truth"
+        )
+        if not short2_res:
+            print(f"[Warning] Short 2 pipeline for {language} returned no result.")
+        else:
+            print(f"[Success] Short 2 published successfully ({language}).")
+    except Exception as e:
+        print(f"[Error] Short 2 failed for {language}: {e}")
 
     print("==================================================")
     print("✅ Hindi Channel Daily Batch Completed!")
