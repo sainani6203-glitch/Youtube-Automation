@@ -27,7 +27,7 @@ TOPIC_SCHEDULE = {
         1: "World Geography",                 # Tuesday
         2: "Ocean Geography",                 # Wednesday
         3: "Climate & Environment",           # Thursday
-        4: "Historical Geography",            # Friday
+        4: "Historical Geography – Indian & World Ancient Civilizations, Historical Places, Monuments, Lost Cities, Ancient Trade Routes & Geography That Shaped History",  # Friday
         5: "Earth & Space",                   # Saturday
         6: "Physical / Ocean Geography",      # Sunday
     },
@@ -56,6 +56,7 @@ CATEGORY_PLAYLISTS = {
         "Ocean Geography": "PLLuMRvtViNgY",
         "Climate & Environment": "PLLuMRvtViNgY",
         "Historical Geography": "PLLuMRvtViNgY",
+        "Historical Geography – Indian & World Ancient Civilizations, Historical Places, Monuments, Lost Cities, Ancient Trade Routes & Geography That Shaped History": "PLLuMRvtViNgY",
         "Earth & Space": "PLY8JQleszkVY",
         "Physical / Ocean Geography": "PLLuMRvtViNgY",
     },
