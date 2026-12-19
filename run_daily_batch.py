@@ -63,19 +63,11 @@ def run_daily_batch():
         else:
             SHORT_SPACING_SECONDS = 600
 
-        # Determine short angles based on language (4 for Hindi, 2 for others)
-        if language.lower() == "hindi":
-            short_angles = [
-                "shocking_fact",
-                "hidden_truth",
-                "unsolved_mystery",
-                "bizarre_experiment"
-            ]
-        else:
-            short_angles = [
-                "shocking_fact",
-                "hidden_truth"
-            ]
+        # Determine short angles based on language (2 for Hindi and others)
+        short_angles = [
+            "shocking_fact",
+            "hidden_truth"
+        ]
 
         # 2. Generate and upload Shorts linked to the Long Video
         total_shorts = len(short_angles)
