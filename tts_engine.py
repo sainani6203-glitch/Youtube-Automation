@@ -9,10 +9,10 @@ from gtts import gTTS
 VOICE_MAP = {
     "en": "en-US-ChristopherNeural",     # Authoritative male voice for English
     "te": "te-IN-MohanNeural",           # Authoritative male voice for Telugu
-    "hi": "hi-IN-MadhurNeural",           # Authoritative male neural voice for Hindi
+    "hi": "hi-IN-SwaraNeural",           # Calm, mature, slightly deep female neural voice for Hindi (Mystery + Documentary)
     "english": "en-US-ChristopherNeural",
     "telugu": "te-IN-MohanNeural",
-    "hindi": "hi-IN-MadhurNeural"
+    "hindi": "hi-IN-SwaraNeural"
 }
 
 async def generate_voiceover_edge(text: str, output_audio_path: str, language: str = "en", video_type: str = "long"):
@@ -22,16 +22,19 @@ async def generate_voiceover_edge(text: str, output_audio_path: str, language: s
     voice = VOICE_MAP.get(language.lower(), "en-US-ChristopherNeural")
     lang_lower = language.lower()
     if lang_lower in ["hi", "hindi"]:
-        rate_str = "+3%" if video_type.lower() == "long" else "+6%"
+        rate_str = "+3%"
+        pitch_str = "+0Hz"
     elif lang_lower in ["te", "telugu"]:
-        rate_str = "+3%" if video_type.lower() == "long" else "+5%"
+        rate_str = "-2%"
+        pitch_str = "-2Hz"
     else:
         rate_str = "+3%"
+        pitch_str = "+0Hz"
     
     max_retries = 5
     for attempt in range(1, max_retries + 1):
         try:
-            communicate = edge_tts.Communicate(text, voice, rate=rate_str)
+            communicate = edge_tts.Communicate(text, voice, rate=rate_str, pitch=pitch_str)
             await communicate.save(output_audio_path)
             return output_audio_path
         except Exception as e:
@@ -154,11 +157,14 @@ async def generate_voiceover_scenes_edge(scenes: list, output_audio_path: str, l
     voice = VOICE_MAP.get(language.lower(), "en-US-ChristopherNeural")
     lang_lower = language.lower()
     if lang_lower in ["hi", "hindi"]:
-        rate_str = "+3%" if video_type.lower() == "long" else "+6%"
+        rate_str = "+3%"
+        pitch_str = "+0Hz"
     elif lang_lower in ["te", "telugu"]:
-        rate_str = "+3%" if video_type.lower() == "long" else "+5%"
+        rate_str = "-2%"
+        pitch_str = "-2Hz"
     else:
         rate_str = "+3%"
+        pitch_str = "+0Hz"
     
     temp_files = []
     audio_clips = []
@@ -176,7 +182,7 @@ async def generate_voiceover_scenes_edge(scenes: list, output_audio_path: str, l
             success = False
             for attempt in range(1, 4):
                 try:
-                    communicate = edge_tts.Communicate(text, voice, rate=rate_str)
+                    communicate = edge_tts.Communicate(text, voice, rate=rate_str, pitch=pitch_str)
                     await communicate.save(temp_clip_path)
                     if os.path.exists(temp_clip_path) and os.path.getsize(temp_clip_path) > 100:
                         success = True
