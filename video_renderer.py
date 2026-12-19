@@ -519,9 +519,9 @@ def render_video(audio_path: str, video_clips_paths: list, output_path: str, vid
             elif language.lower() == "hindi":
                 cta_text = "👍 वीडियो को लाइक और 🔔 सब्सक्राइब करें!"
 
-            sub_reminder_clip = safe_text_clip(text_content=cta_text, font_size=38, color='yellow', stroke_color='black', stroke_width=2)
+            sub_reminder_clip = safe_text_clip(text_content=cta_text, font_size=42, color='yellow', stroke_color='black', stroke_width=2)
             sub_reminder_clip = set_dur(sub_reminder_clip, min(5.0, total_duration - sub_start))
-            sub_reminder_clip = set_start(sub_reminder_clip.set_position(('center', height - 280)), sub_start)
+            sub_reminder_clip = set_start(sub_reminder_clip.set_position(('center', 'center')), sub_start)
             final_visual = set_dur(safe_composite_video([final_visual, sub_reminder_clip], duration=total_duration), total_duration)
     except Exception as e:
         print(f"[Note] Subscribe reminder clip skipped: {e}")
