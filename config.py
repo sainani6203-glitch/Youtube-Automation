@@ -23,13 +23,13 @@ for d in [OUTPUT_DIR, READY_TO_REVIEW_DIR, ASSETS_DIR]:
 # Topic Rotation Schedule (Language-Specific Niches)
 TOPIC_SCHEDULE = {
     "Telugu": {
-        0: "Physical Geography",              # Monday
-        1: "World Geography",                 # Tuesday
-        2: "Ocean Geography",                 # Wednesday
-        3: "Climate & Environment",           # Thursday
-        4: "Historical Geography – Indian & World Ancient Civilizations, Historical Places, Monuments, Lost Cities, Ancient Trade Routes & Geography That Shaped History",  # Friday
-        5: "Earth & Space",                   # Saturday
-        6: "Physical / Ocean Geography",      # Sunday
+        0: "Ancient Civilizations & Lost Cities (Pracheen Sabhyathalu & Luptanagaralu)",         # Monday
+        1: "Ancient Temples & Architecture (Pracheen Mandiralu & Adbhutha Vasthukala)",              # Tuesday
+        2: "Archaeological Discoveries (Purathathva Shodhlu & Rahasyalu)",                  # Wednesday
+        3: "Ancient Science & Technology (Vedic Vignanam & Pracheen Tech)",                # Thursday
+        4: "Scriptures, Legends & Mysteries (Puranika Kathaen & Adbhutha Rahasyalu)",             # Friday
+        5: "Forgotten Kings & Historical Mysteries (Marichipoyina Rajulu & Itihasika Rahasyalu)",      # Saturday
+        6: "Ancient Indian Mysteries & Best-Performing Topic (Bharatheeya Pracheen Rahasyalu)", # Sunday
     },
     "Hindi": {
         0: "Ancient Civilizations & Lost Cities",         # Monday
@@ -51,14 +51,13 @@ def get_category_theme(language: str, weekday: int) -> str:
 # YouTube Playlist IDs (Language-specific)
 CATEGORY_PLAYLISTS = {
     "Telugu": {
-        "Physical Geography": "PLLuMRvtViNgY",
-        "World Geography": "PLLuMRvtViNgY",
-        "Ocean Geography": "PLLuMRvtViNgY",
-        "Climate & Environment": "PLLuMRvtViNgY",
-        "Historical Geography": "PLLuMRvtViNgY",
-        "Historical Geography – Indian & World Ancient Civilizations, Historical Places, Monuments, Lost Cities, Ancient Trade Routes & Geography That Shaped History": "PLLuMRvtViNgY",
-        "Earth & Space": "PLY8JQleszkVY",
-        "Physical / Ocean Geography": "PLLuMRvtViNgY",
+        "Ancient Civilizations & Lost Cities (Pracheen Sabhyathalu & Luptanagaralu)": "PLLuMRvtViNgY",
+        "Ancient Temples & Architecture (Pracheen Mandiralu & Adbhutha Vasthukala)": "PLLuMRvtViNgY",
+        "Archaeological Discoveries (Purathathva Shodhlu & Rahasyalu)": "PLLuMRvtViNgY",
+        "Ancient Science & Technology (Vedic Vignanam & Pracheen Tech)": "PLLuMRvtViNgY",
+        "Scriptures, Legends & Mysteries (Puranika Kathaen & Adbhutha Rahasyalu)": "PLLuMRvtViNgY",
+        "Forgotten Kings & Historical Mysteries (Marichipoyina Rajulu & Itihasika Rahasyalu)": "PLLuMRvtViNgY",
+        "Ancient Indian Mysteries & Best-Performing Topic (Bharatheeya Pracheen Rahasyalu)": "PLLuMRvtViNgY",
     },
     "Hindi": {
         "Ancient Civilizations & Lost Cities": "PLFekJAi51I5k",
