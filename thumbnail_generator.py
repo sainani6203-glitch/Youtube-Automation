@@ -103,16 +103,19 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
     if thumbnail_text.endswith("..."):
         thumbnail_text = thumbnail_text[:-3].strip()
 
-    # Use OpenAI GPT-4o-mini to generate an ultra-catchy high-CTR thumbnail hook text in regional language if available
+    thumbnail_line1 = ""
+    thumbnail_line2 = ""
+
+    # Use OpenAI GPT-4o-mini to generate 2 clear lines: Line 1 = Core Topic Name, Line 2 = Curiosity Hook + Emoji
     if openai_thumbnail_client:
         try:
-            print(f"🤖 Generating high-CTR thumbnail hook text using OpenAI GPT-4o-mini for language: {language}...")
+            print(f"🤖 Generating 2-line Topic + Hook thumbnail text using OpenAI GPT-4o-mini for language: {language}...")
             response = openai_thumbnail_client.chat.completions.create(
                 model="gpt-4o-mini",
                 messages=[
                     {
                         "role": "system",
-                        "content": f"You are a YouTube thumbnail expert. Create an ultra-short, high-CTR curiosity hook (maximum 4-5 words) in pure {language} script that instantly provokes shock or curiosity based on the given title. Return ONLY the short text, no quotes."
+                        "content": f"You are a YouTube expert designing a 2-line YouTube thumbnail in pure {language}.\nLine 1: The exact core topic or subject name (max 3-4 words).\nLine 2: A shocking curiosity hook or question with an emoji (max 3-4 words).\nFormat your response as exactly two lines: Line1\\nLine2. No quotes, no markdown."
                     },
                     {
                         "role": "user",
@@ -120,23 +123,31 @@ def generate_thumbnail(title: str, category: str = "", output_path: str = None, 
                     }
                 ],
                 temperature=0.7,
-                max_tokens=30
+                max_tokens=40
             )
-            ai_hook = response.choices[0].message.content.strip()
-            if ai_hook and len(ai_hook) < 40:
-                thumbnail_text = ai_hook
-                print(f"   -> OpenAI Thumbnail Hook Generated: '{thumbnail_text}'")
+            ai_text = response.choices[0].message.content.strip()
+            lines = [l.strip() for l in ai_text.split("\n") if l.strip()]
+            if len(lines) >= 2:
+                thumbnail_line1 = lines[0]
+                thumbnail_line2 = lines[1]
+                print(f"   -> AI Thumbnail Generated: Line 1='{thumbnail_line1}' | Line 2='{thumbnail_line2}'")
         except Exception as oai_err:
-            print(f"[Warning] OpenAI thumbnail hook generation failed, falling back to title: {oai_err}")
+            print(f"[Warning] OpenAI 2-line thumbnail generation failed: {oai_err}")
 
-    # Add context-aware high-CTR curiosity emoji if not already present
+    # Fallback if OpenAI wasn't used or failed
+    if not thumbnail_line1 or not thumbnail_line2:
+        words = thumbnail_text.split()
+        mid = max(1, len(words) // 2)
+        thumbnail_line1 = " ".join(words[:mid])
+        thumbnail_line2 = " ".join(words[mid:])
+
+    # Ensure context-aware high-CTR curiosity emoji on line 2
     all_emojis = ["😱", "🤯", "🚨", "🔥", "💥", "🌌", "🚀", "🪐", "🔭", "✨", "🏛️", "🗿", "🗝️", "🔍", "⚡", "🧠", "👁️", "🎭", "⚠️", "🤫"]
-    if not any(e in thumbnail_text for e in all_emojis):
+    if not any(e in thumbnail_line2 for e in all_emojis):
         context_emoji = get_context_aware_emoji(category, clean_title)
-        thumbnail_text = f"{thumbnail_text} {context_emoji}"
+        thumbnail_line2 = f"{thumbnail_line2} {context_emoji}"
 
-    # Format into punchy multi-lines (strictly regional language text)
-    title_lines = format_title_into_lines(thumbnail_text, max_words_per_line=4)
+    title_lines = [thumbnail_line1, thumbnail_line2]
 
     ai_subject = english_subject if english_subject.strip() else (category if category else "mysterious cinematic subject")
 
