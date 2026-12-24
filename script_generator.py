@@ -378,7 +378,36 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
     if not text_result:
         raise RuntimeError("All LLM providers (OpenAI, Groq, Gemini) reached quota limits or failed.")
 
-    return parse_json_safely(text_result)
+    parsed_data = parse_json_safely(text_result)
+    
+    if video_type == "short":
+        if script_lang_name.lower() == "telugu":
+            cta_text = "ఈ వీడియో మీకు నచ్చితే తప్పకుండా లైక్ చేయండి, మరి ఇలాంటి అద్భుతమైన రహస్యాల కోసం మన ఛానెల్‌ని సబ్స్క్రైబ్ చేసుకోండి!"
+        elif script_lang_name.lower() == "hindi":
+            cta_text = "अगर यह वीडियो पसंद आया तो लाइक करें और ऐसे ही अनसुने रहस्यों के लिए चैनल को सब्सक्राइब करें!"
+        else:
+            cta_text = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
+            
+        scenes = parsed_data.get("scenes", [])
+        if scenes:
+            last_scene_text = scenes[-1].get("text", "")
+            keywords_check = ["subscribe", "సబ్స్క్రైబ్", "सब्सक्राइब", "లైక్", "लाइक"]
+            has_cta = any(kw in last_scene_text.lower() for kw in keywords_check)
+            if not has_cta:
+                scenes.append({
+                    "text": cta_text,
+                    "visual_keyword": "subscribe bell icon animation green screen"
+                })
+            else:
+                if cta_text not in last_scene_text:
+                    scenes[-1]["text"] = last_scene_text.strip() + " " + cta_text
+        else:
+            parsed_data["scenes"] = [{
+                "text": cta_text,
+                "visual_keyword": "subscribe bell icon animation green screen"
+            }]
+
+    return parsed_data
 
 def generate_fresh_topic(category_prompt: str, language: str = "English") -> str:
     """
