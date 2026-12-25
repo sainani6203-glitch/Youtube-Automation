@@ -9,10 +9,10 @@ from gtts import gTTS
 VOICE_MAP = {
     "en": "en-US-ChristopherNeural",     # Authoritative male voice for English
     "te": "te-IN-MohanNeural",           # Authoritative male voice for Telugu
-    "hi": "hi-IN-MadhurNeural",          # Professional male neural voice for Hindi (Mystery + Documentary)
+    "hi": "hi-IN-SwaraNeural",           # Calm, mature, slightly deep female neural voice for Hindi (Mystery + Documentary)
     "english": "en-US-ChristopherNeural",
     "telugu": "te-IN-MohanNeural",
-    "hindi": "hi-IN-MadhurNeural"
+    "hindi": "hi-IN-SwaraNeural"
 }
 
 async def generate_voiceover_edge(text: str, output_audio_path: str, language: str = "en", video_type: str = "long"):
@@ -22,8 +22,8 @@ async def generate_voiceover_edge(text: str, output_audio_path: str, language: s
     voice = VOICE_MAP.get(language.lower(), "en-US-ChristopherNeural")
     lang_lower = language.lower()
     if lang_lower in ["hi", "hindi"]:
-        rate_str = "-5%"
-        pitch_str = "-1Hz"
+        rate_str = "+3%"
+        pitch_str = "+0Hz"
     elif lang_lower in ["te", "telugu"]:
         rate_str = "-2%"
         pitch_str = "-2Hz"
