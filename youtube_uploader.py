@@ -133,11 +133,11 @@ def upload_video_to_youtube(video_path: str, title: str, description: str, tags:
 
     if not tags:
         if language.lower() == "telugu":
-            tags = ["geography", "ancienthistory", "telugufacts", "mysteriousplaces", "earthfacts", "shorts", "education"]
+            tags = ["ancienthistory", "telugufacts", "mysteriousplaces", "archaeology", "history", "shorts", "education"]
         elif language.lower() == "hindi":
-            tags = ["geography", "ancienthistory", "hindifacts", "mysteriousplaces", "earthfacts", "shorts", "education"]
+            tags = ["ancienthistory", "hindifacts", "mysteriousplaces", "archaeology", "history", "shorts", "education"]
         else:
-            tags = ["geography", "ancienthistory", "mysteriousplaces", "earthfacts", "shorts", "education", "facts"]
+            tags = ["ancienthistory", "mysteriousplaces", "archaeology", "history", "shorts", "education", "facts"]
 
     body = {
         "snippet": {

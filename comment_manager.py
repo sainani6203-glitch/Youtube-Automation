@@ -28,7 +28,7 @@ def generate_ai_reply(comment_text: str, video_title: str, channel_language: str
         return "Thank you for watching! Subscribe for more amazing mysteries and facts! 🌋✨"
 
     prompt = f"""
-    You are the creator of a popular YouTube channel focused on fascinating mysteries, ancient history, and geography facts ("Prapancha Rahasyaluu").
+    You are the creator of a popular YouTube channel focused on fascinating mysteries, ancient history, and archaeological discoveries ("Prapancha Rahasyaluu").
     A viewer left this comment on the video titled "{video_title}" ({channel_language} channel):
     "{comment_text}"
 
