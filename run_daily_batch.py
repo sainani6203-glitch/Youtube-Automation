@@ -45,7 +45,7 @@ def run_daily_batch():
             print(f"[Warning] Fresh topic generation failed for {language}, using category theme: {e}")
             today_topic = category_theme
 
-        # 1. Generate Daily Long Video First (Published at 3:30 PM IST) and capture its URL
+        # 1. Generate Daily Long Video First (Published at 5:00 PM IST) and capture its URL
         print(f"\n--- Generating Daily Long Video ({language}): {today_topic} ---")
         long_url = None
         try:

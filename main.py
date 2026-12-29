@@ -142,15 +142,14 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                     now_utc = datetime.datetime.utcnow()
                     
                     # Language-specific & type-specific schedule timing (IST converted to UTC):
-                    # Hindi channel -> Evening prime time: 7:30 PM IST (14:00 UTC)
-                    # Telugu channel:
-                    #   - Long Video: 7:00 PM IST = 13:30 UTC
+                    # Both channels Long Videos -> Evening 5:00 PM IST (11:30 UTC)
+                    # Telugu channel Shorts:
                     #   - Short 1 (shocking_fact): 11:00 AM IST = 05:30 UTC
                     #   - Short 2 (hidden_truth): 4:00 PM IST = 10:30 UTC
                     if language.lower() in ["hi", "hindi"]:
                         if video_type == "long":
-                            publish_dt = now_utc.replace(hour=14, minute=0, second=0, microsecond=0)
-                            print(f"⏰ Hindi Long Video scheduled for prime time: 7:30 PM IST (14:00 UTC)")
+                            publish_dt = now_utc.replace(hour=11, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Hindi Long Video scheduled for: 5:00 PM IST (11:30 UTC)")
                         elif short_angle == "shocking_fact":
                             publish_dt = now_utc.replace(hour=8, minute=30, second=0, microsecond=0)
                             print(f"⏰ Hindi Short 1 (Shocking Fact) scheduled for: 2:00 PM IST (08:30 UTC)")
@@ -162,8 +161,8 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                             print(f"⏰ Hindi Short scheduled for: 8:30 PM IST (15:00 UTC)")
                     else:
                         if video_type == "long":
-                            publish_dt = now_utc.replace(hour=13, minute=30, second=0, microsecond=0)
-                            print(f"⏰ Telugu Long Video scheduled for: 7:00 PM IST (13:30 UTC)")
+                            publish_dt = now_utc.replace(hour=11, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Telugu Long Video scheduled for: 5:00 PM IST (11:30 UTC)")
                         elif short_angle == "shocking_fact":
                             publish_dt = now_utc.replace(hour=5, minute=30, second=0, microsecond=0)
                             print(f"⏰ Telugu Short 1 (Shocking Fact) scheduled for: 11:00 AM IST (05:30 UTC)")
