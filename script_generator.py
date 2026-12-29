@@ -53,9 +53,9 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
 
     if video_type == "short":
         if script_lang_name.lower() == "telugu":
-            cta_example = "ఇలాంటి ఆసక్తికరమైన విషయాల కోసం మన ఛానల్‌ను Subscribe చేయండి."
+            cta_example = "ఇలాంటి ఆసక్తికరమైన విషయాలను ప్రతిరోజూ తెలుసుకోవాలంటే మన ఛానల్‌ను Subscribe చేయండి. కొత్త వీడియోలను మిస్ కాకుండా Bell Icon నొక్కి All Notifications ఎంచుకోండి. వీడియో నచ్చితే Like చేయండి, మీ అభిప్రాయాన్ని Comment చేయండి. రేపు మరో ఆసక్తికరమైన విషయంతో మళ్లీ కలుద్దాం!"
         elif script_lang_name.lower() == "hindi":
-            cta_example = "ऐसी ही रोचक जानकारियों के लिए हमारे चैनल को Subscribe करें।"
+            cta_example = "ऐसे ही भारत के अनसुने रहस्यों और इतिहास से जुड़ी रोचक जानकारियों को हर दिन जानने के लिए हमारे चैनल को Subscribe करें। नई वीडियो की सूचना पाने के लिए Bell Icon दबाकर All Notifications चुनें। वीडियो पसंद आए तो Like करें और अपनी राय Comment में जरूर बताएं। कल फिर मिलेंगे एक और अनोखे रहस्य के साथ!"
         else:
             cta_example = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
 
@@ -195,6 +195,16 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         4. MAIN SECTION (Scenes 11-40): Deep Storytelling & Facts - Explain the topic through immersive storytelling, surprising facts, and archaeological anomalies.
         5. THROUGHOUT: Sprinkle interesting questions and curiosity-loop hooks.
         6. ENDING (Scenes 41-50): Memorable Conclusion & Natural CTA - Resolution of the topic followed by a professional documentary-style subscribe request.
+        """
+        if language.lower() == "telugu":
+            structure_desc += """
+        CRITICAL MANDATE: The final scene (Scene 50) MUST feature this exact CTA: "ఇలాంటి ఆసక్తికరమైన విషయాలను ప్రతిరోజూ తెలుసుకోవాలంటే మన ఛానల్‌ను Subscribe చేయండి. కొత్త వీడియోలను మిస్ కాకుండా Bell Icon నొక్కి All Notifications ఎంచుకోండి. వీడియో నచ్చితే Like చేయండి, మీ అభిప్రాయాన్ని Comment చేయండి. రేపు మరో ఆసక్తికరమైన విషయంతో మళ్లీ కలుద్దాం!"
+        """
+        elif language.lower() == "hindi":
+            structure_desc += """
+        CRITICAL MANDATE: The final scene (Scene 50) MUST feature this exact CTA: "ऐसे ही भारत के अनसुने रहस्यों और इतिहास से जुड़ी रोचक जानकारियों को हर दिन जानने के लिए हमारे चैनल को Subscribe करें। नई वीडियो की सूचना पाने के लिए Bell Icon दबाकर All Notifications चुनें। वीडियो पसंद आए तो Like करें और अपनी राय Comment में जरूर बताएं। कल फिर मिलेंगे एक और अनोखे रहस्य के साथ!"
+        """
+        structure_desc += """
         7. STRICT 5-6 MINUTE LENGTH MANDATE: Exactly 50 scenes total. Each scene narration MUST be rich and substantial (~22-25 words per scene text), bringing the total word count strictly to 1100-1250 words.
         8. VISUAL KEYWORDS: Detailed cinematic prompts (e.g., "aerial drone shot of ancient temple sunset", "4k photorealistic ancient stone texture").
         """
@@ -378,17 +388,28 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
 
     parsed_data = parse_json_safely(text_result)
     
-    if video_type == "short":
+    # Post-processing to ensure mandatory CTA is present
+    if script_lang_name.lower() == "telugu":
+        cta_text = "ఇలాంటి ఆసక్తికరమైన విషయాలను ప్రతిరోజూ తెలుసుకోవాలంటే మన ఛానల్‌ను Subscribe చేయండి. కొత్త వీడియోలను మిస్ కాకుండా Bell Icon నొక్కి All Notifications ఎంచుకోండి. వీడియో నచ్చితే Like చేయండి, మీ అభిప్రాయాన్ని Comment చేయండి. రేపు మరో ఆసక్తికరమైన విషయంతో మళ్లీ కలుద్దాం!"
+    elif script_lang_name.lower() == "hindi":
+        cta_text = "ऐसे ही भारत के अनसुने रहस्यों और इतिहास से जुड़ी रोचक जानकारियों को हर दिन जानने के लिए हमारे चैनल को Subscribe करें। नई वीडियो की सूचना पाने के लिए Bell Icon दबाकर All Notifications चुनें। वीडियो पसंद आए तो Like करें और अपनी राय Comment में जरूर बताएं। कल फिर मिलेंगे एक और अनोखे रहस्य के साथ!"
+    else:
+        cta_text = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
+        
+    scenes = parsed_data.get("scenes", [])
+    if scenes:
+        last_scene_text = scenes[-1].get("text", "")
+        # For Telugu, we enforce the exact long CTA provided by the user
         if script_lang_name.lower() == "telugu":
-            cta_text = "ఈ వీడియో మీకు నచ్చితే తప్పకుండా లైక్ చేయండి, మరి ఇలాంటి అద్భుతమైన రహస్యాల కోసం మన ఛానెల్‌ని సబ్స్క్రైబ్ చేసుకోండి!"
-        elif script_lang_name.lower() == "hindi":
-            cta_text = "अगर यह वीडियो पसंद आया तो लाइक करें और ऐसे ही अनसुने रहस्यों के लिए चैनल को सब्सक्राइब करें!"
-        else:
-            cta_text = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
-            
-        scenes = parsed_data.get("scenes", [])
-        if scenes:
-            last_scene_text = scenes[-1].get("text", "")
+            if cta_text not in last_scene_text:
+                if video_type == "long" and len(scenes) >= 50:
+                    scenes[-1]["text"] = last_scene_text.strip() + " " + cta_text
+                else:
+                    scenes.append({
+                        "text": cta_text,
+                        "visual_keyword": "subscribe bell icon animation green screen"
+                    })
+        elif video_type == "short":
             keywords_check = ["subscribe", "సబ్స్క్రైబ్", "सब्सक्राइब", "లైక్", "लाइक"]
             has_cta = any(kw in last_scene_text.lower() for kw in keywords_check)
             if not has_cta:
@@ -399,11 +420,11 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
             else:
                 if cta_text not in last_scene_text:
                     scenes[-1]["text"] = last_scene_text.strip() + " " + cta_text
-        else:
-            parsed_data["scenes"] = [{
-                "text": cta_text,
-                "visual_keyword": "subscribe bell icon animation green screen"
-            }]
+    else:
+        parsed_data["scenes"] = [{
+            "text": cta_text,
+            "visual_keyword": "subscribe bell icon animation green screen"
+        }]
 
     return parsed_data
 

@@ -515,7 +515,7 @@ def render_video(audio_path: str, video_clips_paths: list, output_path: str, vid
             sub_start = max(3.0, total_duration - 5.0)
             cta_text = "👍 LIKE & 🔔 SUBSCRIBE"
             if language.lower() == "telugu":
-                cta_text = "👍 వీడియోను లైక్ & 🔔 సబ్స్క్రైబ్ చేయండి!"
+                cta_text = "ఇలాంటి ఆసక్తికరమైన విషయాల కోసం SUBSCRIBE & LIKE చేయండి!"
             elif language.lower() == "hindi":
                 cta_text = "👍 वीडियो को लाइक और 🔔 सब्सक्राइब करें!"
 
