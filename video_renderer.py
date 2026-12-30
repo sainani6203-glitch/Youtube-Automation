@@ -478,9 +478,7 @@ def render_video(audio_path: str, video_clips_paths: list, output_path: str, vid
     
     if outro_clip and outro_duration > 0:
         audio_parts.append(make_silent_clip(outro_duration))
-    elif video_type == "short":
-        # Add 3.5s trailing buffer for Subscribe CTA if no outro clip
-        audio_parts.append(make_silent_clip(3.5))
+    # Removed redundant 3.5s silent buffer for Shorts since CTA is now in the voiceover script
         
     final_audio_voice = concatenate_audioclips(audio_parts)
     total_duration = final_audio_voice.duration

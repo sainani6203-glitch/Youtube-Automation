@@ -66,13 +66,12 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         HINDI ANCIENT INDIA MYSTERIES NARRATIVE MANDATE (10-POINT RULES):
         1. Language & Writing Style: Use simple and natural Hindi in Devanagari script. Use conversational Hindi, avoiding unnecessary English words, Hinglish, and overly difficult Sanskrit-based vocabulary.
         2. Content Scope: Ancient India Mysteries, temples, archaeology, and historical documentaries. Explain historical evidence clearly; never present myths or unverified claims as proven facts.
-        3. Shorts Timeline Structure (50-55 seconds):
+        3. Shorts Timeline Structure (STRICT 58 SECONDS MAX):
            - 0–3 sec: Powerful curiosity-driven hook.
-           - 3–25 sec: Clear and accurate explanation of the main topic (what, why, how, and historical significance).
-           - 25–38 sec: Explanation of interesting facts and important details.
-           - 38–45 sec: Strong conclusion or takeaway.
-           - 45–55 sec: Short and natural CTA.
-        4. Explanation Quality: Explain actual topics clearly and accurately. Give viewers useful information and knowledge. Do not simply ask questions throughout the Short. Avoid repetitive sentences and unnecessary suspense. Every sentence must provide useful information.
+           - 3–40 sec: Clear and accurate explanation of the main topic.
+           - 40–45 sec: Strong conclusion or takeaway.
+           - 45–58 sec: FULL MANDATORY CTA (The exact provided text).
+        4. Explanation Quality: Explain actual topics clearly and accurately. Every sentence must provide useful information.
         5. Narration Tone & Style: Deep, calm, mysterious, informative, and natural human storytelling suitable for a mature male voice.
         """
         elif script_lang_name.lower() == "telugu":
@@ -80,17 +79,16 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         TELUGU DOCUMENTARY NARRATIVE MANDATE (10-POINT RULES):
         1. Language: Use 100% natural, pure Telugu in Telugu script. Avoid unnecessary English words, English mixing, and Hinglish. Use clear and natural Telugu pronunciation.
         2. Content Scope: Ancient history, mysterious places, temples, archaeology, and historical documentaries. (NOTE: Do NOT use world geography).
-        3. Shorts Timeline Structure (50-55 seconds):
+        3. Shorts Timeline Structure (STRICT 58 SECONDS MAX):
            - 0–3 sec: Powerful curiosity-driven hook.
-           - 3–25 sec: Clear and accurate explanation of the main topic (what, why, how, and historical significance).
-           - 25–38 sec: Explanation of interesting facts and important details.
-           - 38–45 sec: Strong conclusion or takeaway.
-           - 45–55 sec: Short and natural CTA.
-        4. Explanation Quality: Explain actual topics clearly and accurately. Give viewers useful information and knowledge. Do not simply ask questions throughout the Short. Avoid repetitive sentences and unnecessary suspense. Every sentence must provide useful information. Use simple language that beginners can understand.
+           - 3–40 sec: Clear and accurate explanation of the main topic.
+           - 40–45 sec: Strong conclusion or takeaway.
+           - 45–58 sec: FULL MANDATORY CTA (The exact provided text).
+        4. Explanation Quality: Explain actual topics clearly and accurately. Every sentence must provide useful information. Use simple language that beginners can understand.
         5. Narration Tone & Style: Natural, mature male documentary voice. Curious, informative, engaging, and sounding like natural human storytelling.
         """
 
-        cta_instruction = f"5. CTA (LAST 45-55 SECONDS ONLY): The final 10 seconds (45-55 seconds mark) MUST feature this exact short and natural CTA: \"{cta_example}\""
+        cta_instruction = f"5. MANDATORY LONG CTA (LAST 45-58 SECONDS): The final scene MUST feature this EXACT long CTA: \"{cta_example}\""
         mid_cta_instruction = ""
         
         angle_instruction = ""
@@ -115,7 +113,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         
         Create a viral, high-retention YouTube Short script that clearly, directly, and thoroughly explains the core subject, facts, and mystery of the main topic: "{topic}".
         ZERO TEXTBOOK FACTS MANDATE: Do NOT include generic educational info. Only include bizarre anomalies, dark historical secrets, or science-defying mysteries that sound unbelievable.
-        CLEAR TOPIC EXPLANATION MANDATE: The script MUST directly and vividly explain what "{topic}" is, its core details, and why it is astonishing. From the first second to the 55th second, the viewer must clearly understand the exact topic and learn its fascinating facts without any random tangents or vague fluff.
+        CLEAR TOPIC EXPLANATION MANDATE: The script MUST directly and vividly explain what "{topic}" is, its core details, and why it is astonishing. From the first second to the 45th second, the viewer must clearly understand the exact topic and learn its fascinating facts without any random tangents or vague fluff.
         BRAIN-BREAKING HOOK MANDATE: Start with a 2-second hook that immediately introduces the topic with an arresting statement or shocking reality about "{topic}".
         STRICT ANGLE SEPARATION & ANTI-REPETITION: This is part of a series. {angle_instruction} Ensure this script is 100% distinct from any other angle. No overlapping facts or sentences.
         
@@ -124,7 +122,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         Requirements (5 Viral Execution Steps):
         1. ZERO-SECOND HOOK: Start directly with an arresting, hard-hitting statement or shocking reality about the topic. NO slow intros, NO "hey guys", NO command words like "agu/apu". Jump straight into the mystery.
         2. DIRECT HARD-HITTING FACTS: Instead of listing multiple random points, explain ONE single deep core truth/proof powerfully and dynamically.
-        3. FAST PACING & LENGTH: Keep total length STRICTLY around 110-130 words (approx 50-55 seconds when spoken, ensuring total duration is robustly close to 55 seconds while never exceeding 58 seconds) with punchy, fast-moving sentences.
+        3. FAST PACING & LENGTH: Keep total length STRICTLY around 80-90 words for the main content (approx 40-42 seconds when spoken) + the FULL LONG CTA text. Total duration MUST be robustly close to 55-58 seconds and NEVER exceed 59 seconds.
         4. 10-12 VISUAL SCENES & KEYWORDS: Break the script into 10 to 12 dynamic scenes. For each scene, provide a distinct, high-impact visual search term IN ENGLISH (e.g., "ancient stone carving closeup dramatic lighting", "dark mysterious laboratory macro shot") for Pexels stock footage.
         {mid_cta_instruction}
         {cta_instruction}
@@ -389,37 +387,34 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
     parsed_data = parse_json_safely(text_result)
     
     # Post-processing to ensure mandatory CTA is present
-    if script_lang_name.lower() == "telugu":
-        cta_text = "ఇలాంటి ఆసక్తికరమైన విషయాలను ప్రతిరోజూ తెలుసుకోవాలంటే మన ఛానల్‌ను Subscribe చేయండి. కొత్త వీడియోలను మిస్ కాకుండా Bell Icon నొక్కి All Notifications ఎంచుకోండి. వీడియో నచ్చితే Like చేయండి, మీ అభిప్రాయాన్ని Comment చేయండి. రేపు మరో ఆసక్తికరమైన విషయంతో మళ్లీ కలుద్దాం!"
-    elif script_lang_name.lower() == "hindi":
-        cta_text = "ऐसे ही भारत के अनसुने रहस्यों और इतिहास से जुड़ी रोचक जानकारियों को हर दिन जानने के लिए हमारे चैनल को Subscribe करें। नई वीडियो की सूचना पाने के लिए Bell Icon दबाकर All Notifications चुनें। वीडियो पसंद आए तो Like करें और अपनी राय Comment में जरूर बताएं। कल फिर मिलेंगे एक और अनोखे रहस्य के साथ!"
+    if video_type == "short":
+        if script_lang_name.lower() == "telugu":
+            cta_text = "ఇలాంటి మరిన్ని ఆసక్తికరమైన విషయాల కోసం SUBSCRIBE & LIKE చేయండి! రేపు మళ్ళీ కలుద్దాం!"
+        elif script_lang_name.lower() == "hindi":
+            cta_text = "ऐसे ही और रहस्यों के लिए सब्सक्राइब और लाइक करें! कल फिर मिलेंगे!"
+        else:
+            cta_text = "Subscribe and Like for more amazing secrets! See you tomorrow!"
     else:
-        cta_text = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
+        if script_lang_name.lower() == "telugu":
+            cta_text = "ఇలాంటి ఆసక్తికరమైన విషయాలను ప్రతిరోజూ తెలుసుకోవాలంటే మన ఛానల్‌ను Subscribe చేయండి. కొత్త వీడియోలను మిస్ కాకుండా Bell Icon నొక్కి All Notifications ఎంచుకోండి. వీడియో నచ్చితే Like చేయండి, మీ అభిప్రాయాన్ని Comment చేయండి. రేపు మరో ఆసక్తికరమైన విషయంతో మళ్లీ కలుద్దాం!"
+        elif script_lang_name.lower() == "hindi":
+            cta_text = "ऐसे ही भारत के अनसुने रहस्यों और इतिहास से जुड़ी रोचक जानकारियों को हर दिन जानने के लिए हमारे चैनल को Subscribe करें। नई वीडियो की सूचना पाने के लिए Bell Icon दबाकर All Notifications चुनें। वीडियो पसंद आए तो Like करें और अपनी राय Comment में जरूर बताएं। कल फिर मिलेंगे एक और अनोखे रहस्य के साथ!"
+        else:
+            cta_text = "If you enjoyed this video, hit that Like button and subscribe for more amazing secrets!"
         
     scenes = parsed_data.get("scenes", [])
     if scenes:
         last_scene_text = scenes[-1].get("text", "")
-        # For Telugu, we enforce the exact long CTA provided by the user
-        if script_lang_name.lower() == "telugu":
-            if cta_text not in last_scene_text:
-                if video_type == "long" and len(scenes) >= 50:
-                    scenes[-1]["text"] = last_scene_text.strip() + " " + cta_text
-                else:
-                    scenes.append({
-                        "text": cta_text,
-                        "visual_keyword": "subscribe bell icon animation green screen"
-                    })
-        elif video_type == "short":
-            keywords_check = ["subscribe", "సబ్స్క్రైబ్", "सब्सक्राइब", "లైక్", "लाइक"]
-            has_cta = any(kw in last_scene_text.lower() for kw in keywords_check)
-            if not has_cta:
+        if cta_text not in last_scene_text:
+            # If the last scene is too long, or we are in a short, append as a new scene
+            # Otherwise, append to the last scene
+            if video_type == "short" or len(last_scene_text) > 100:
                 scenes.append({
                     "text": cta_text,
                     "visual_keyword": "subscribe bell icon animation green screen"
                 })
             else:
-                if cta_text not in last_scene_text:
-                    scenes[-1]["text"] = last_scene_text.strip() + " " + cta_text
+                scenes[-1]["text"] = last_scene_text.strip() + " " + cta_text
     else:
         parsed_data["scenes"] = [{
             "text": cta_text,
