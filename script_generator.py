@@ -76,16 +76,17 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         """
         elif script_lang_name.lower() == "telugu":
             niche_mandate = """
-        TELUGU DOCUMENTARY NARRATIVE MANDATE (10-POINT RULES):
-        1. Language: Use 100% natural, pure Telugu in Telugu script. Avoid unnecessary English words, English mixing, and Hinglish. Use clear and natural Telugu pronunciation.
-        2. Content Scope: Ancient history, mysterious places, temples, archaeology, and historical documentaries. (NOTE: Do NOT use world geography).
-        3. Shorts Timeline Structure (STRICT 58 SECONDS MAX):
-           - 0–3 sec: Powerful curiosity-driven hook.
-           - 3–40 sec: Clear and accurate explanation of the main topic.
-           - 40–45 sec: Strong conclusion or takeaway.
-           - 45–58 sec: FULL MANDATORY CTA (The exact provided text).
-        4. Explanation Quality: Explain actual topics clearly and accurately. Every sentence must provide useful information. Use simple language that beginners can understand.
-        5. Narration Tone & Style: Natural, mature male documentary voice. Curious, informative, engaging, and sounding like natural human storytelling.
+        TELUGU DOCUMENTARY NARRATIVE MANDATE (2-MINUTE SHORTS FORMAT):
+        1. Language & Style: Use 100% natural, pure Telugu in Telugu script. Avoid unnecessary English words, English mixing, and Hinglish, except YouTube terms such as Subscribe, Like, Comment, and Bell Icon. Use clear and natural Telugu pronunciation.
+        2. Content Scope: Geography, Ancient Indian History, Historical Mysteries, Ancient Civilizations and Educational Documentaries. Distinguish historical evidence from myths, legends, and theories. Never invent historical dates, scientific facts, statistics, or geographical information.
+        3. Shorts Timeline Structure (TARGET 2 MINUTES / 120 SECONDS):
+           - 0–5 sec: Powerful Hook - Start with an interesting and curiosity-building statement. Immediately capture viewer attention without unnecessary greetings and introductions.
+           - 5–30 sec: Topic Introduction - Clearly introduce the subject, explaining what the topic is and why it is interesting.
+           - 30–85 sec: Detailed Explanation - Explain the topic properly with useful information, important geographical/historical/scientific details, how and why things happened, using simple Telugu and a natural storytelling flow.
+           - 85–100 sec: Key Facts and Conclusion - Present the most important facts and give a clear takeaway, finishing naturally without repeating information.
+           - 100–120 sec: Final CTA (20 seconds) - Use the exact provided Telugu CTA naturally.
+        4. Explanation Quality: Explain actual topics clearly and accurately. Every sentence must provide useful information. Prioritize accurate explanations over suspense. Avoid misleading hooks, exaggerated claims, repetitive sentences, and unnecessary filler.
+        5. Narration Tone & Style: Professional educational documentary style. Natural, informative, engaging narration suitable for a mature male voice. Write scripts that can be comfortably narrated within 120 seconds.
         """
 
         cta_instruction = f"5. MANDATORY LONG CTA (LAST 45-58 SECONDS): The final scene MUST feature this EXACT long CTA: \"{cta_example}\""
@@ -103,6 +104,27 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         else:
             angle_instruction = "Focus on ONE fascinating scientific paradox or mind-bending perspective."
 
+        if script_lang_name.lower() == "telugu":
+            requirements_text = """
+        Requirements (5-Part 2-Minute Execution Steps):
+        1. 0–5s HOOK: Start with an interesting and curiosity-building statement. Immediately capture viewer attention without unnecessary greetings.
+        2. 5–30s TOPIC INTRODUCTION: Clearly introduce the subject, explaining what the topic is and why it is interesting.
+        3. 30–85s DETAILED EXPLANATION: Explain the topic properly with useful information, historical/geographical/scientific details, how and why things happened, in simple Telugu.
+        4. 85–100s KEY FACTS & CONCLUSION: Present the most important facts and give a clear takeaway without repetition.
+        5. 100–120s FINAL CTA (20s): Feature the exact provided Telugu CTA naturally.
+        6. 18-20 VISUAL SCENES & KEYWORDS: Break the script into 18 to 20 dynamic scenes to support a 2-minute duration (~240-260 words total). For each scene, provide a distinct, high-impact visual search term IN ENGLISH for Pexels stock footage.
+            """
+            json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i}...", "visual_keyword": "keyword{i}"}}' for i in range(1, 19)])
+        else:
+            requirements_text = """
+        Requirements (5 Viral Execution Steps):
+        1. ZERO-SECOND HOOK: Start directly with an arresting, hard-hitting statement or shocking reality about the topic. NO slow intros, NO "hey guys", NO command words like "agu/apu". Jump straight into the mystery.
+        2. DIRECT HARD-HITTING FACTS: Instead of listing multiple random points, explain ONE single deep core truth/proof powerfully and dynamically.
+        3. FAST PACING & LENGTH: Keep total length STRICTLY around 80-90 words for the main content (approx 40-42 seconds when spoken) + the FULL LONG CTA text. Total duration MUST be robustly close to 55-58 seconds and NEVER exceed 59 seconds.
+        4. 10-12 VISUAL SCENES & KEYWORDS: Break the script into 10 to 12 dynamic scenes. For each scene, provide a distinct, high-impact visual search term IN ENGLISH (e.g., "ancient stone carving closeup dramatic lighting", "dark mysterious laboratory macro shot") for Pexels stock footage.
+            """
+            json_scenes_example = ",\n".join([f'                {{"text": "Sentence {i}...", "visual_keyword": "keyword{i}"}}' for i in range(1, 11)])
+
         language_instruction = f"The script narration text MUST be written entirely in pure {script_lang_name} using authentic {script_script_name}. ABSOLUTELY NO mixed English words or romanized English words in the narration text or subtitles." if script_lang_name.lower() in ["telugu", "hindi"] else f"The script narration text MUST be written entirely in {language}."
 
         prompt = f"""
@@ -119,11 +141,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
         
         CRITICAL MANDATE FOR MEANINGFUL TITLE: DO NOT copy any example title. Avoid vague clickbait. The title MUST be 100% meaningful, descriptive, and clearly state the exact core mystery or subject of the video. It MUST be strictly DUAL-LANGUAGE in this exact format: "[Regional {language} Title] | [English Title]". First write the title in authentic {language} script, followed by a pipe (|), and then the English title. For Hindi, use high-CTR curiosity triggers (e.g., रहस्य, हैरान, असंभव). Include "#shorts" at the end. Maximum 100 characters total.
         {language_instruction}
-        Requirements (5 Viral Execution Steps):
-        1. ZERO-SECOND HOOK: Start directly with an arresting, hard-hitting statement or shocking reality about the topic. NO slow intros, NO "hey guys", NO command words like "agu/apu". Jump straight into the mystery.
-        2. DIRECT HARD-HITTING FACTS: Instead of listing multiple random points, explain ONE single deep core truth/proof powerfully and dynamically.
-        3. FAST PACING & LENGTH: Keep total length STRICTLY around 80-90 words for the main content (approx 40-42 seconds when spoken) + the FULL LONG CTA text. Total duration MUST be robustly close to 55-58 seconds and NEVER exceed 59 seconds.
-        4. 10-12 VISUAL SCENES & KEYWORDS: Break the script into 10 to 12 dynamic scenes. For each scene, provide a distinct, high-impact visual search term IN ENGLISH (e.g., "ancient stone carving closeup dramatic lighting", "dark mysterious laboratory macro shot") for Pexels stock footage.
+        {requirements_text}
         {mid_cta_instruction}
         {cta_instruction}
         
@@ -132,16 +150,7 @@ def generate_video_script(topic: str, video_type: str = "short", language: str =
             "title": "Dual language title #shorts",
             "description": "Optimized SEO description including geography, ancient history, and mystery hashtags (#geography #ancienthistory #mysteriousplaces #earthfacts #shorts)",
             "scenes": [
-                {{"text": "Hook sentence 1...", "visual_keyword": "keyword1"}},
-                {{"text": "Sentence 2...", "visual_keyword": "keyword2"}},
-                {{"text": "Sentence 3...", "visual_keyword": "keyword3"}},
-                {{"text": "Sentence 4...", "visual_keyword": "keyword4"}},
-                {{"text": "Sentence 5...", "visual_keyword": "keyword5"}},
-                {{"text": "Sentence 6...", "visual_keyword": "keyword6"}},
-                {{"text": "Sentence 7...", "visual_keyword": "keyword7"}},
-                {{"text": "Sentence 8...", "visual_keyword": "keyword8"}},
-                {{"text": "Sentence 9...", "visual_keyword": "keyword9"}},
-                {{"text": "Sentence 10...", "visual_keyword": "keyword10"}}
+{json_scenes_example}
             ]
         }}
         """

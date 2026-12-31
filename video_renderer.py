@@ -484,7 +484,7 @@ def render_video(audio_path: str, video_clips_paths: list, output_path: str, vid
     total_duration = final_audio_voice.duration
 
     if video_type == "short":
-        max_short_duration = 58.0
+        max_short_duration = 120.0 if language.lower() == "telugu" else 58.0
         if total_duration > max_short_duration:
             print(f"[Info] Short total duration ({total_duration:.2f}s) exceeds {max_short_duration}s. Trimming to {max_short_duration}s.")
             total_duration = max_short_duration
