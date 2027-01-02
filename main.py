@@ -161,14 +161,14 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                             print(f"⏰ Hindi Short scheduled for: 8:30 PM IST (15:00 UTC)")
                     else:
                         if video_type == "long":
-                            publish_dt = now_utc.replace(hour=11, minute=30, second=0, microsecond=0)
-                            print(f"⏰ Telugu Long Video scheduled for: 5:00 PM IST (11:30 UTC)")
+                            publish_dt = now_utc.replace(hour=3, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Telugu Long Video scheduled for: 9:00 AM IST (03:30 UTC)")
                         elif short_angle == "shocking_fact":
-                            publish_dt = now_utc.replace(hour=5, minute=30, second=0, microsecond=0)
-                            print(f"⏰ Telugu Short 1 (Shocking Fact) scheduled for: 11:00 AM IST (05:30 UTC)")
+                            publish_dt = now_utc.replace(hour=4, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Telugu Short 1 (Shocking Fact) scheduled for: 10:00 AM IST (04:30 UTC)")
                         else:
-                            publish_dt = now_utc.replace(hour=10, minute=30, second=0, microsecond=0)
-                            print(f"⏰ Telugu Short 2 (Hidden Truth) scheduled for: 4:00 PM IST (10:30 UTC)")
+                            publish_dt = now_utc.replace(hour=12, minute=30, second=0, microsecond=0)
+                            print(f"⏰ Telugu Short 2 (Hidden Truth) scheduled for: 6:00 PM IST (12:30 UTC)")
 
                     if now_utc >= publish_dt:
                         publish_dt += datetime.timedelta(days=1)
