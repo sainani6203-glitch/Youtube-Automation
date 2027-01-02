@@ -148,8 +148,8 @@ def run_pipeline(video_type: str = "short", custom_topic: str = None, language: 
                     #   - Short 2 (hidden_truth): 4:00 PM IST = 10:30 UTC
                     if language.lower() in ["hi", "hindi"]:
                         if video_type == "long":
-                            publish_dt = now_utc.replace(hour=11, minute=30, second=0, microsecond=0)
-                            print(f"⏰ Hindi Long Video scheduled for: 5:00 PM IST (11:30 UTC)")
+                            publish_dt = now_utc.replace(hour=3, minute=0, second=0, microsecond=0)
+                            print(f"⏰ Hindi Long Video scheduled for: 8:30 AM IST (03:00 UTC)")
                         elif short_angle == "shocking_fact":
                             publish_dt = now_utc.replace(hour=8, minute=30, second=0, microsecond=0)
                             print(f"⏰ Hindi Short 1 (Shocking Fact) scheduled for: 2:00 PM IST (08:30 UTC)")
